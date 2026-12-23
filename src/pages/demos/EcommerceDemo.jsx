@@ -992,61 +992,29 @@ const EcommerceDemo = () => {
         )}
       </AnimatePresence>
 
-      <footer className="bg-gradient-to-br from-purple-900 via-pink-900 to-purple-900 text-white py-12 sm:py-16 mt-20">
+      <footer className="bg-gradient-to-r from-purple-950 via-purple-900 to-pink-950 text-white py-7 mt-12">
         <div className="max-w-7xl mx-auto px-4">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-            <div>
-              <h3 className="text-2xl font-bold bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mb-4">StyleHub</h3>
-              <p className="text-sm text-gray-300 mb-4">Your one-stop destination for trendy fashion. Quality products at unbeatable prices.</p>
-              <div className="flex gap-3">
-                <a href="#" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaUser /></a>
-                <a href="#" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaHeart /></a>
-                <a href="#" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaShoppingCart /></a>
-                <button type="button" onClick={() => setCurrentPage('account')} aria-label="My Account" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaUser /></button>
-                <button type="button" onClick={() => setCurrentPage('wishlist')} aria-label="Wishlist" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaHeart /></button>
-                <button type="button" onClick={() => setShowCart(true)} aria-label="Shopping Cart" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaShoppingCart /></button>
-              </div>
-            </div>
-            <div>
-              <h4 className="text-lg font-bold mb-4">Shop</h4>
-              <ul className="space-y-2 text-sm">
-                <li><button onClick={() => { setCategory('Men'); setCurrentPage('shop'); }} className="text-gray-300 hover:text-white transition">Men's Fashion</button></li>
-                <li><button onClick={() => { setCategory('Women'); setCurrentPage('shop'); }} className="text-gray-300 hover:text-white transition">Women's Fashion</button></li>
-                <li><button onClick={() => { setCategory('Shoes'); setCurrentPage('shop'); }} className="text-gray-300 hover:text-white transition">Shoes</button></li>
-                <li><button onClick={() => { setCategory('Accessories'); setCurrentPage('shop'); }} className="text-gray-300 hover:text-white transition">Accessories</button></li>
-                <li><button onClick={() => setCurrentPage('wishlist')} className="text-gray-300 hover:text-white transition">Wishlist</button></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-lg font-bold mb-4">Customer Service</h4>
-              <ul className="space-y-2 text-sm text-gray-300">
-                <li>Track Order</li>
-                <li>Returns & Exchange</li>
-                <li>Shipping Info</li>
-                <li>Size Guide</li>
-                <li>FAQs</li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-lg font-bold mb-4">Contact</h4>
-              <ul className="space-y-3 text-sm text-gray-300">
-                <li className="flex items-start gap-2"><FaHeadset className="mt-1" /> 24/7 Support</li>
-                <li className="flex items-start gap-2"><FaShoppingCart className="mt-1" /> +91 1800-123-4567</li>
-                <li className="flex items-start gap-2"><FaUser className="mt-1" /> support@stylehub.com</li>
-                <li className="flex items-center gap-2"><FaTruck /> Free Shipping on ₹999+</li>
-              </ul>
+          <div className="flex flex-col md:flex-row items-center justify-between gap-5 pb-5">
+            <h3 className="text-xl font-bold bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent flex-shrink-0">
+              StyleHub
+            </h3>
+            <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+              <button type="button" onClick={() => { setCategory('Men'); setCurrentPage('shop'); }} className="text-purple-100 hover:text-white transition whitespace-nowrap">Men</button>
+              <button type="button" onClick={() => { setCategory('Women'); setCurrentPage('shop'); }} className="text-purple-100 hover:text-white transition whitespace-nowrap">Women</button>
+              <button type="button" onClick={() => { setCategory('Shoes'); setCurrentPage('shop'); }} className="text-purple-100 hover:text-white transition whitespace-nowrap">Shoes</button>
+              <button type="button" onClick={() => { setCategory('Accessories'); setCurrentPage('shop'); }} className="text-purple-100 hover:text-white transition whitespace-nowrap">Accessories</button>
+              <button type="button" onClick={() => setCurrentPage('wishlist')} className="text-purple-100 hover:text-white transition whitespace-nowrap">Wishlist</button>
+              <button type="button" onClick={() => setCurrentPage('contact')} className="text-purple-100 hover:text-white transition whitespace-nowrap">Contact</button>
+            </nav>
+            <div className="flex gap-2.5 flex-shrink-0">
+              <button type="button" onClick={() => setCurrentPage('account')} aria-label="My Account" className="w-9 h-9 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaUser className="text-xs" /></button>
+              <button type="button" onClick={() => setCurrentPage('wishlist')} aria-label="Wishlist" className="w-9 h-9 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaHeart className="text-xs" /></button>
+              <button type="button" onClick={() => setShowCart(true)} aria-label="Shopping Cart" className="w-9 h-9 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaShoppingCart className="text-xs" /></button>
             </div>
           </div>
-          <div className="border-t border-purple-700 pt-8">
-            <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
-              <p className="text-sm text-gray-300">© 2024 StyleHub Fashion. All rights reserved.</p>
-              <div className="flex gap-4 text-xs text-gray-400">
-                <button className="hover:text-white transition">Privacy Policy</button>
-                <button className="hover:text-white transition">Terms of Service</button>
-                <button className="hover:text-white transition">Refund Policy</button>
-              </div>
-            </div>
-            <p className="text-xs text-gray-500 text-center mt-4">SSL Encrypted | PCI DSS Compliant | Built by Nirav Patel</p>
+          <div className="border-t border-white/15 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-purple-200/80">
+            <p>&copy; 2026 StyleHub Fashion. All rights reserved.</p>
+            <p>Free Shipping on ₹999+ &bull; 24/7 Support</p>
           </div>
         </div>
       </footer>

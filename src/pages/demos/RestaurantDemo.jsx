@@ -61,9 +61,9 @@ const RestaurantDemo = () => {
   const addToCart = (item) => {
     const existing = cartItems.find(i => i.id === item.id);
     if (existing) {
-      setCartItems(cartItems.map(i => i.id === item.id ? { ...i, qty: i.qty + 1 } : i));
+      setCartItems(cartItems.map(i => i.id === item.id ? {...i, qty: i.qty + 1} : i));
     } else {
-      setCartItems([...cartItems, { ...item, qty: 1 }]);
+      setCartItems([...cartItems, {...item, qty: 1}]);
     }
   };
 
@@ -71,7 +71,6 @@ const RestaurantDemo = () => {
 
   const handleReservation = (e) => {
     e.preventDefault();
-    alert(`Reservation confirmed for ${reservation.name} on ${reservation.date} at ${reservation.time} for ${reservation.guests} guests!`);
     toast.success(`Reservation confirmed for ${reservation.name} on ${reservation.date} at ${reservation.time} for ${reservation.guests} guests!`);
     setReservation({ name: '', email: '', phone: '', date: '', time: '', guests: 2, notes: '' });
   };
@@ -180,7 +179,7 @@ const RestaurantDemo = () => {
                 </motion.div>
               </motion.div>
             </AnimatePresence>
-
+            
             <div className="relative h-full flex items-center bg-gradient-to-r from-orange-900/60 via-transparent to-transparent">
               <div className="max-w-7xl mx-auto px-4 w-full">
                 <motion.div
@@ -481,7 +480,7 @@ const RestaurantDemo = () => {
                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                   <FaFilter /> Filter Menu
                 </h3>
-
+                
                 {/* Search */}
                 <div className="mb-6">
                   <label className="block text-sm font-semibold mb-2">Search Dishes</label>
@@ -664,7 +663,7 @@ const RestaurantDemo = () => {
           <div className="grid md:grid-cols-3 gap-6">
             {galleryImages.map((img, i) => (
               <motion.div key={i} whileHover={{ scale: 1.05 }} onClick={() => setCurrentImageIndex(i)} className="relative overflow-hidden rounded-xl shadow-lg cursor-pointer group">
-                <img src={img} alt={`Gallery ${i + 1}`} className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" />
+                <img src={img} alt={`Gallery ${i+1}`} className="w-full h-64 object-cover transition-transform duration-500 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                   <span className="text-white text-lg font-bold">View</span>
                 </div>
@@ -681,36 +680,36 @@ const RestaurantDemo = () => {
             <div className="grid md:grid-cols-2 gap-6 mb-6">
               <div>
                 <label className="block mb-2 font-semibold">Full Name *</label>
-                <input type="text" required value={reservation.name} onChange={(e) => setReservation({ ...reservation, name: e.target.value })} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="John Doe" />
+                <input type="text" required value={reservation.name} onChange={(e) => setReservation({...reservation, name: e.target.value})} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="John Doe" />
               </div>
               <div>
                 <label className="block mb-2 font-semibold">Email *</label>
-                <input type="email" required value={reservation.email} onChange={(e) => setReservation({ ...reservation, email: e.target.value })} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="john@example.com" />
+                <input type="email" required value={reservation.email} onChange={(e) => setReservation({...reservation, email: e.target.value})} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="john@example.com" />
               </div>
             </div>
             <div className="mb-6">
               <label className="block mb-2 font-semibold">Phone Number *</label>
-              <input type="tel" required value={reservation.phone} onChange={(e) => setReservation({ ...reservation, phone: e.target.value })} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="+91 98765 43210" />
+              <input type="tel" required value={reservation.phone} onChange={(e) => setReservation({...reservation, phone: e.target.value})} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="+91 98765 43210" />
             </div>
             <div className="grid md:grid-cols-3 gap-6 mb-6">
               <div>
                 <label className="block mb-2 font-semibold">Date *</label>
-                <input type="date" required value={reservation.date} onChange={(e) => setReservation({ ...reservation, date: e.target.value })} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
+                <input type="date" required value={reservation.date} onChange={(e) => setReservation({...reservation, date: e.target.value})} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
               </div>
               <div>
                 <label className="block mb-2 font-semibold">Time *</label>
-                <input type="time" required value={reservation.time} onChange={(e) => setReservation({ ...reservation, time: e.target.value })} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
+                <input type="time" required value={reservation.time} onChange={(e) => setReservation({...reservation, time: e.target.value})} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
               </div>
               <div>
                 <label className="block mb-2 font-semibold">Guests *</label>
-                <select value={reservation.guests} onChange={(e) => setReservation({ ...reservation, guests: e.target.value })} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700">
-                  {[1, 2, 3, 4, 5, 6, 7, 8].map(n => <option key={n} value={n}>{n}</option>)}
+                <select value={reservation.guests} onChange={(e) => setReservation({...reservation, guests: e.target.value})} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700">
+                  {[1,2,3,4,5,6,7,8].map(n => <option key={n} value={n}>{n}</option>)}
                 </select>
               </div>
             </div>
             <div className="mb-6">
               <label className="block mb-2 font-semibold">Special Occasion (Optional)</label>
-              <select value={reservation.occasion} onChange={(e) => setReservation({ ...reservation, occasion: e.target.value })} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700">
+              <select value={reservation.occasion} onChange={(e) => setReservation({...reservation, occasion: e.target.value})} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700">
                 <option value="">None</option>
                 <option value="birthday">Birthday</option>
                 <option value="anniversary">Anniversary</option>
@@ -753,258 +752,228 @@ const RestaurantDemo = () => {
                   </div>
                 </div>
               </div>
-              <div className="bg-gray-200 dark:bg-gray-700 h-64 rounded-xl flex items-center justify-center">
-                <p className="text-gray-500">Map Integration</p>
-                <div className="bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl p-6 text-white shadow-md flex flex-col justify-between">
-                  <div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/20 rounded-full text-xs font-semibold mb-3">
-                      <FaMapMarkerAlt /> Visit Our Restaurant
-                    </div>
-                    <h4 className="text-xl font-bold mb-1">123 MG Road, Mumbai</h4>
-                    <p className="text-orange-100 text-sm mb-4">Valet parking available • Near Metro Station • Dine-in & Takeaway</p>
+              <div className="bg-gradient-to-br from-orange-500 to-red-600 rounded-2xl p-6 text-white shadow-md flex flex-col justify-between">
+                <div>
+                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/20 rounded-full text-xs font-semibold mb-3">
+                    <FaMapMarkerAlt /> Visit Our Restaurant
                   </div>
-                  <a
-                    href="https://maps.google.com/?q=MG+Road+Mumbai"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white text-orange-700 rounded-xl text-sm font-bold hover:bg-orange-50 transition self-start"
-                  >
-                    Open in Google Maps
-                  </a>
+                  <h4 className="text-xl font-bold mb-1">123 MG Road, Mumbai</h4>
+                  <p className="text-orange-100 text-sm mb-4">Valet parking available • Near Metro Station • Dine-in & Takeaway</p>
                 </div>
+                <a
+                  href="https://maps.google.com/?q=MG+Road+Mumbai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 bg-white text-orange-700 rounded-xl text-sm font-bold hover:bg-orange-50 transition self-start"
+                >
+                  Open in Google Maps
+                </a>
               </div>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  toast.success('Message sent! Spice Garden will reply shortly.');
-                  e.currentTarget.reset();
-                }}
-                className="bg-white rounded-2xl p-8 shadow-md border border-gray-100"
-              >
-                <div className="mb-5">
-                  <label className="block mb-2 text-sm font-semibold text-gray-700">Name *</label>
-                  <input type="text" required placeholder="Your full name" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none transition" />
-                </div>
-                <div className="mb-5">
-                  <label className="block mb-2 text-sm font-semibold text-gray-700">Email *</label>
-                  <input type="email" required placeholder="you@example.com" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none transition" />
-                </div>
-                <div className="mb-6">
-                  <label className="block mb-2 text-sm font-semibold text-gray-700">Message *</label>
-                  <textarea rows="5" required placeholder="Ask about catering, private dining, or table availability..." className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none transition resize-none"></textarea>
-                </div>
-                <button type="submit" className="w-full bg-orange-600 text-white py-3.5 rounded-xl font-bold hover:bg-orange-700 shadow-md shadow-orange-600/20 transition">
-                  Send Message
-                </button>
-              </form>
             </div>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                toast.success('Message sent! Spice Garden will reply shortly.');
+                e.currentTarget.reset();
+              }}
+              className="bg-white rounded-2xl p-8 shadow-md border border-gray-100"
+            >
+              <div className="mb-5">
+                <label className="block mb-2 text-sm font-semibold text-gray-700">Name *</label>
+                <input type="text" required placeholder="Your full name" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none transition" />
+              </div>
+              <div className="mb-5">
+                <label className="block mb-2 text-sm font-semibold text-gray-700">Email *</label>
+                <input type="email" required placeholder="you@example.com" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none transition" />
+              </div>
+              <div className="mb-6">
+                <label className="block mb-2 text-sm font-semibold text-gray-700">Message *</label>
+                <textarea rows="5" required placeholder="Ask about catering, private dining, or table availability..." className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none transition resize-none"></textarea>
+              </div>
+              <button type="submit" className="w-full bg-orange-600 text-white py-3.5 rounded-xl font-bold hover:bg-orange-700 shadow-md shadow-orange-600/20 transition">
+                Send Message
+              </button>
+            </form>
           </div>
+        </div>
       )}
 
-          <AnimatePresence>
-            {selectedItem && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4" onClick={() => setSelectedItem(null)}>
-                <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ scale: 0.9 }} onClick={(e) => e.stopPropagation()} className="bg-white dark:bg-gray-800 rounded-2xl max-w-2xl w-full overflow-hidden">
-                  <div className="relative">
-                    <img src={selectedItem.image} alt={selectedItem.name} className="w-full h-64 object-cover" />
-                    <button onClick={() => setSelectedItem(null)} className="absolute top-4 right-4 p-2 bg-white rounded-full">
-                      <FaTimes />
-                    </button>
-                  </div>
-                  <div className="p-8">
-                    <h3 className="text-3xl font-bold mb-4">{selectedItem.name}</h3>
-                    <p className="text-gray-600 dark:text-gray-400 mb-4">{selectedItem.desc}</p>
-                    <div className="flex gap-4 mb-6">
-                      <span className="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-600 rounded-full text-sm">Spicy: {selectedItem.spicy}</span>
-                      <span className="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full text-sm">{selectedItem.veg ? 'Vegetarian' : 'Non-Veg'}</span>
-                    </div>
-                    <div className="flex justify-between items-center">
-                      <span className="text-3xl font-bold text-orange-600">₹{selectedItem.price}</span>
-                      <button onClick={() => { addToCart(selectedItem); setSelectedItem(null); }} className="px-8 py-3 bg-orange-600 text-white rounded-lg font-bold hover:bg-orange-700">
-                        Add to Cart
+      <AnimatePresence>
+        {selectedItem && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4" onClick={() => setSelectedItem(null)}>
+            <motion.div initial={{ scale: 0.9 }} animate={{ scale: 1 }} exit={{ scale: 0.9 }} onClick={(e) => e.stopPropagation()} className="bg-white dark:bg-gray-800 rounded-2xl max-w-2xl w-full overflow-hidden">
+              <div className="relative">
+                <img src={selectedItem.image} alt={selectedItem.name} className="w-full h-64 object-cover" />
+                <button onClick={() => setSelectedItem(null)} className="absolute top-4 right-4 p-2 bg-white rounded-full">
+                  <FaTimes />
+                </button>
+              </div>
+              <div className="p-8">
+                <h3 className="text-3xl font-bold mb-4">{selectedItem.name}</h3>
+                <p className="text-gray-600 dark:text-gray-400 mb-4">{selectedItem.desc}</p>
+                <div className="flex gap-4 mb-6">
+                  <span className="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-600 rounded-full text-sm">Spicy: {selectedItem.spicy}</span>
+                  <span className="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-600 rounded-full text-sm">{selectedItem.veg ? 'Vegetarian' : 'Non-Veg'}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-3xl font-bold text-orange-600">₹{selectedItem.price}</span>
+                  <button onClick={() => { addToCart(selectedItem); setSelectedItem(null); }} className="px-8 py-3 bg-orange-600 text-white rounded-lg font-bold hover:bg-orange-700">
+                    Add to Cart
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {showCart && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+            <motion.div initial={{ x: 300 }} animate={{ x: 0 }} exit={{ x: 300 }} className="bg-white dark:bg-gray-800 rounded-xl max-w-md w-full max-h-[80vh] overflow-auto">
+              <div className="p-6">
+                <div className="flex justify-between items-center mb-6">
+                  <h2 className="text-2xl font-bold">Your Order</h2>
+                  <button onClick={() => setShowCart(false)}><FaTimes className="text-2xl" /></button>
+                </div>
+                {cartItems.length === 0 ? (
+                  <p className="text-center py-8 text-gray-500">Cart is empty</p>
+                ) : (
+                  <>
+                    {cartItems.map(item => (
+                      <div key={item.id} className="flex gap-4 mb-4 pb-4 border-b">
+                        <img src={item.image} alt={item.name} className="w-20 h-20 object-cover rounded" />
+                        <div className="flex-grow">
+                          <h3 className="font-bold">{item.name}</h3>
+                          <p className="text-orange-600">₹{item.price} x {item.qty}</p>
+                        </div>
+                      </div>
+                    ))}
+                    <div className="mt-6 pt-6 border-t">
+                      <div className="flex justify-between text-xl font-bold mb-4">
+                        <span>Total:</span>
+                        <span className="text-orange-600">₹{cartTotal}</span>
+                      </div>
+                      <button className="w-full bg-orange-600 text-white py-3 rounded-lg font-bold hover:bg-orange-700">
+                        Proceed to Checkout
                       </button>
                     </div>
-                  </div>
-                </motion.div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          <AnimatePresence>
-            {showCart && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-                <motion.div initial={{ x: 300 }} animate={{ x: 0 }} exit={{ x: 300 }} className="bg-white dark:bg-gray-800 rounded-xl max-w-md w-full max-h-[80vh] overflow-auto">
-                  <div className="p-6">
-                    <div className="flex justify-between items-center mb-6">
-                      <h2 className="text-2xl font-bold">Your Order</h2>
-                      <button onClick={() => setShowCart(false)}><FaTimes className="text-2xl" /></button>
-                    </div>
-                    {cartItems.length === 0 ? (
-                      <p className="text-center py-8 text-gray-500">Cart is empty</p>
-                    ) : (
-                      <>
-                        {cartItems.map(item => (
-                          <div key={item.id} className="flex gap-4 mb-4 pb-4 border-b">
-                            <img src={item.image} alt={item.name} className="w-20 h-20 object-cover rounded" />
-                            <div className="flex-grow">
-                              <h3 className="font-bold">{item.name}</h3>
-                              <p className="text-orange-600">₹{item.price} x {item.qty}</p>
-                            </div>
-                          </div>
-                        ))}
-                        <div className="mt-6 pt-6 border-t">
-                          <div className="flex justify-between text-xl font-bold mb-4">
-                            <span>Total:</span>
-                            <span className="text-orange-600">₹{cartTotal}</span>
-                          </div>
-                          <button className="w-full bg-orange-600 text-white py-3 rounded-lg font-bold hover:bg-orange-700">
-                            Proceed to Checkout
-                          </button>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </motion.div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-
-          <footer className="bg-gradient-to-br from-orange-900 via-red-900 to-orange-900 text-white py-12 sm:py-16 mt-20">
-            <div className="max-w-7xl mx-auto px-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-                <div>
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center">
-                      <FaUtensils className="text-orange-600 text-2xl" />
-                    </div>
-                    <h3 className="text-xl font-bold">Spice Garden</h3>
-                  </div>
-                  <p className="text-sm text-gray-300 mb-4">Authentic Indian cuisine crafted with love and tradition since 1995.</p>
-                  <div className="flex gap-3">
-                    <a href="#" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaFacebook /></a>
-                    <a href="#" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaInstagram /></a>
-                    <a href="#" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaTwitter /></a>
-                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaFacebook /></a>
-                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaInstagram /></a>
-                    <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaTwitter /></a>
-                  </div>
-                </div>
-                <div>
-                  <h4 className="text-lg font-bold mb-4">Quick Links</h4>
-                  <ul className="space-y-2 text-sm">
-                    <li><button onClick={() => setCurrentPage('home')} className="text-gray-300 hover:text-white transition">Home</button></li>
-                    <li><button onClick={() => setCurrentPage('menu')} className="text-gray-300 hover:text-white transition">Menu</button></li>
-                    <li><button onClick={() => setCurrentPage('reservation')} className="text-gray-300 hover:text-white transition">Reservations</button></li>
-                    <li><button onClick={() => setCurrentPage('about')} className="text-gray-300 hover:text-white transition">About Us</button></li>
-                    <li><button onClick={() => setCurrentPage('contact')} className="text-gray-300 hover:text-white transition">Contact</button></li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-lg font-bold mb-4">Popular Dishes</h4>
-                  <ul className="space-y-2 text-sm text-gray-300">
-                    <li>Butter Chicken</li>
-                    <li>Chicken Biryani</li>
-                    <li>Paneer Tikka</li>
-                    <li>Dal Makhani</li>
-                    <li>Tandoori Chicken</li>
-                  </ul>
-                </div>
-                <div>
-                  <h4 className="text-lg font-bold mb-4">Contact Us</h4>
-                  <ul className="space-y-3 text-sm text-gray-300">
-                    <li className="flex items-start gap-2"><FaPhone className="mt-1" /> +91 98765 43210</li>
-                    <li className="flex items-start gap-2"><FaMapMarkerAlt className="mt-1" /> 123 MG Road, Mumbai, India</li>
-                    <li className="flex items-start gap-2"><FaClock className="mt-1" /> Mon-Sun: 11 AM - 11 PM</li>
-                    <li className="flex items-start gap-2"><FaEnvelope className="mt-1" /> info@spicegarden.com</li>
-                  </ul>
-                </div>
+                  </>
+                )}
               </div>
-              <div className="border-t border-orange-700 pt-8 text-center">
-                <p className="text-sm text-gray-300 mb-2">© 2024 Spice Garden Restaurant. All rights reserved.</p>
-                <p className="text-xs text-gray-400">FSSAI Licensed | ISO 22000:2018 Certified | Built by Nirav Patel</p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <footer className="bg-gradient-to-r from-orange-950 via-red-950 to-orange-950 text-white py-7 mt-12">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-5 pb-5">
+            <div className="flex items-center gap-2.5 flex-shrink-0">
+              <div className="w-9 h-9 bg-white rounded-full flex items-center justify-center">
+                <FaUtensils className="text-orange-600 text-base" />
               </div>
+              <span className="text-lg font-bold">Spice Garden</span>
             </div>
-          </footer>
-
-          {/* Mobile Filters Modal */}
-          <AnimatePresence>
-            {showFilters && (
-              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/50 z-50 flex items-end lg:hidden">
-                <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} className="bg-white dark:bg-gray-800 rounded-t-2xl w-full max-h-[85vh] overflow-auto">
-                  <div className="p-6">
-                    <div className="flex justify-between items-center mb-6">
-                      <h2 className="text-2xl font-bold flex items-center gap-2"><FaFilter /> Filters</h2>
-                      <button onClick={() => setShowFilters(false)}><FaTimes className="text-2xl" /></button>
-                    </div>
-
-                    <div className="mb-6">
-                      <label className="block text-sm font-semibold mb-2">Search Dishes</label>
-                      <div className="relative">
-                        <FaSearch className="absolute left-3 top-3 text-gray-400" />
-                        <input type="text" placeholder="Search..." className="w-full pl-10 pr-4 py-2 rounded-lg border dark:bg-gray-700" />
-                      </div>
-                    </div>
-
-                    <div className="mb-6">
-                      <label className="block text-sm font-semibold mb-2">Category</label>
-                      <div className="space-y-2">
-                        {categories.map(cat => (
-                          <label key={cat} className="flex items-center gap-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded">
-                            <input type="radio" name="category" checked={selectedCategory === cat} onChange={() => setSelectedCategory(cat)} className="text-orange-600" />
-                            <span>{cat}</span>
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mb-6">
-                      <label className="block text-sm font-semibold mb-2">Dietary</label>
-                      <div className="space-y-2">
-                        <label className="flex items-center gap-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded">
-                          <input type="checkbox" className="text-orange-600" />
-                          <span className="text-sm">🌱 Vegetarian Only</span>
-                        </label>
-                        <label className="flex items-center gap-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded">
-                          <input type="checkbox" className="text-orange-600" />
-                          <span className="text-sm">🍖 Non-Veg Only</span>
-                        </label>
-                      </div>
-                    </div>
-
-                    <div className="mb-6">
-                      <label className="block text-sm font-semibold mb-2">Spice Level</label>
-                      <div className="space-y-2">
-                        {['Mild', 'Medium', 'High'].map(level => (
-                          <label key={level} className="flex items-center gap-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded">
-                            <input type="checkbox" className="text-orange-600" />
-                            <span className="text-sm">🌶️ {level}</span>
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="mb-6">
-                      <label className="block text-sm font-semibold mb-2">Price Range</label>
-                      <div className="space-y-2">
-                        {['Under ₹150', '₹150 - ₹300', '₹300 - ₹500', 'Above ₹500'].map(range => (
-                          <label key={range} className="flex items-center gap-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded">
-                            <input type="radio" name="price" className="text-orange-600" />
-                            <span className="text-sm">{range}</span>
-                          </label>
-                        ))}
-                      </div>
-                    </div>
-
-                    <button onClick={() => setShowFilters(false)} className="w-full bg-orange-600 text-white py-3 rounded-lg hover:bg-orange-700 font-bold">
-                      Apply Filters
-                    </button>
-                  </div>
-                </motion.div>
-              </motion.div>
-            )}
-          </AnimatePresence>
+            <nav className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm">
+              <button type="button" onClick={() => setCurrentPage('home')} className="text-orange-100 hover:text-white transition whitespace-nowrap">Home</button>
+              <button type="button" onClick={() => setCurrentPage('menu')} className="text-orange-100 hover:text-white transition whitespace-nowrap">Menu</button>
+              <button type="button" onClick={() => setCurrentPage('reservation')} className="text-orange-100 hover:text-white transition whitespace-nowrap">Reservations</button>
+              <button type="button" onClick={() => setCurrentPage('about')} className="text-orange-100 hover:text-white transition whitespace-nowrap">About</button>
+              <button type="button" onClick={() => setCurrentPage('contact')} className="text-orange-100 hover:text-white transition whitespace-nowrap">Contact</button>
+            </nav>
+            <div className="flex gap-2.5 flex-shrink-0">
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="w-9 h-9 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaFacebook className="text-xs" /></a>
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="w-9 h-9 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaInstagram className="text-xs" /></a>
+              <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className="w-9 h-9 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaTwitter className="text-xs" /></a>
+            </div>
+          </div>
+          <div className="border-t border-white/15 pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-orange-100/80">
+            <p>&copy; 2026 Spice Garden Restaurant. All rights reserved.</p>
+            <p>+91 98765 43210 &bull; Mon–Sun: 11 AM – 11 PM</p>
+          </div>
         </div>
-      );
+      </footer>
+
+      {/* Mobile Filters Modal */}
+      <AnimatePresence>
+        {showFilters && (
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="fixed inset-0 bg-black/50 z-50 flex items-end lg:hidden">
+            <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} className="bg-white dark:bg-gray-800 rounded-t-2xl w-full max-h-[85vh] overflow-auto">
+              <div className="p-6">
+                <div className="flex justify-between items-center mb-6">
+                  <h2 className="text-2xl font-bold flex items-center gap-2"><FaFilter /> Filters</h2>
+                  <button onClick={() => setShowFilters(false)}><FaTimes className="text-2xl" /></button>
+                </div>
+                
+                <div className="mb-6">
+                  <label className="block text-sm font-semibold mb-2">Search Dishes</label>
+                  <div className="relative">
+                    <FaSearch className="absolute left-3 top-3 text-gray-400" />
+                    <input type="text" placeholder="Search..." className="w-full pl-10 pr-4 py-2 rounded-lg border dark:bg-gray-700" />
+                  </div>
+                </div>
+
+                <div className="mb-6">
+                  <label className="block text-sm font-semibold mb-2">Category</label>
+                  <div className="space-y-2">
+                    {categories.map(cat => (
+                      <label key={cat} className="flex items-center gap-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded">
+                        <input type="radio" name="category" checked={selectedCategory === cat} onChange={() => setSelectedCategory(cat)} className="text-orange-600" />
+                        <span>{cat}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mb-6">
+                  <label className="block text-sm font-semibold mb-2">Dietary</label>
+                  <div className="space-y-2">
+                    <label className="flex items-center gap-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded">
+                      <input type="checkbox" className="text-orange-600" />
+                      <span className="text-sm">🌱 Vegetarian Only</span>
+                    </label>
+                    <label className="flex items-center gap-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded">
+                      <input type="checkbox" className="text-orange-600" />
+                      <span className="text-sm">🍖 Non-Veg Only</span>
+                    </label>
+                  </div>
+                </div>
+
+                <div className="mb-6">
+                  <label className="block text-sm font-semibold mb-2">Spice Level</label>
+                  <div className="space-y-2">
+                    {['Mild', 'Medium', 'High'].map(level => (
+                      <label key={level} className="flex items-center gap-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded">
+                        <input type="checkbox" className="text-orange-600" />
+                        <span className="text-sm">🌶️ {level}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="mb-6">
+                  <label className="block text-sm font-semibold mb-2">Price Range</label>
+                  <div className="space-y-2">
+                    {['Under ₹150', '₹150 - ₹300', '₹300 - ₹500', 'Above ₹500'].map(range => (
+                      <label key={range} className="flex items-center gap-2 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700 p-2 rounded">
+                        <input type="radio" name="price" className="text-orange-600" />
+                        <span className="text-sm">{range}</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+
+                <button onClick={() => setShowFilters(false)} className="w-full bg-orange-600 text-white py-3 rounded-lg hover:bg-orange-700 font-bold">
+                  Apply Filters
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
 };
 
-      export default RestaurantDemo;
+export default RestaurantDemo;
