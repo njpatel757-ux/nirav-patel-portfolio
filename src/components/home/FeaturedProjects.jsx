@@ -58,9 +58,9 @@ const FeaturedProjects = () => {
                     className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-105"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#101627] via-transparent to-transparent opacity-90" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#101627] via-transparent to-transparent opacity-90 z-10" />
 
-                  <div className="absolute bottom-4 right-4 flex gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-200">
+                  <div className="absolute bottom-4 right-4 z-30 flex gap-2 opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity duration-200">
                     {project.demoUrl && (
                       <Link
                         to={project.demoUrl}
@@ -84,7 +84,7 @@ const FeaturedProjects = () => {
                   </div>
                 </div>
 
-                <div className="p-6 flex flex-col flex-grow">
+                <div className="p-6 flex flex-col flex-grow relative z-30">
                   <span className="text-[11px] text-amber-300 font-semibold uppercase tracking-[0.15em]">
                     {project.category}
                   </span>

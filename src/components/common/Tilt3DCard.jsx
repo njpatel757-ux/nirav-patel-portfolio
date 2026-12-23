@@ -47,18 +47,18 @@ const Tilt3DCard = ({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={{ ...style, transformStyle: 'preserve-3d' }}
+      style={style}
       className={`relative will-change-transform ${className}`}
     >
-      {/* Dynamic specular glare following cursor */}
+      {/* Dynamic specular glare following cursor (never blocks clicks) */}
       <div
-        className="pointer-events-none absolute inset-0 z-20 rounded-[inherit] transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] transition-opacity duration-300"
         style={{
           opacity: glare.opacity,
           background: `radial-gradient(circle at ${glare.x}% ${glare.y}%, ${glareColor}, transparent 60%)`,
         }}
       />
-      {children}
+      <div className="relative z-20 h-full w-full">{children}</div>
     </div>
   );
 };

@@ -215,7 +215,9 @@ const LuxuryShowroomDemo = () => {
                     {/* FRONT FACE */}
                     <div
                       style={{ backfaceVisibility: 'hidden' }}
-                      className="absolute inset-0 bg-[#101218] border border-white/10 rounded-2xl overflow-hidden flex flex-col shadow-2xl shadow-black/60"
+                      className={`absolute inset-0 bg-[#101218] border border-white/10 rounded-2xl overflow-hidden flex flex-col shadow-2xl shadow-black/60 ${
+                        isFlipped ? 'pointer-events-none' : 'pointer-events-auto'
+                      }`}
                     >
                       <div className="relative h-56 overflow-hidden">
                         <img src={car.image} alt={car.name} className="w-full h-full object-cover transition-transform duration-700 hover:scale-110" />
@@ -252,7 +254,9 @@ const LuxuryShowroomDemo = () => {
                     {/* BACK FACE (3D FLIP SPECS) */}
                     <div
                       style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
-                      className="absolute inset-0 bg-gradient-to-br from-[#141722] to-[#0C0E14] border border-amber-300/35 rounded-2xl p-6 flex flex-col justify-between shadow-2xl"
+                      className={`absolute inset-0 bg-gradient-to-br from-[#141722] to-[#0C0E14] border border-amber-300/35 rounded-2xl p-6 flex flex-col justify-between shadow-2xl ${
+                        isFlipped ? 'pointer-events-auto' : 'pointer-events-none'
+                      }`}
                     >
                       <div>
                         <div className="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
