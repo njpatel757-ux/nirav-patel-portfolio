@@ -1,0 +1,118 @@
+import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
+import { HelmetProvider } from 'react-helmet-async';
+import { Toaster } from 'react-hot-toast';
+import { useEffect, lazy, Suspense } from 'react';
+import { CartProvider } from './context/CartContext';
+import { AuthProvider } from './context/AuthContext';
+import Navbar from './components/common/Navbar';
+import Footer from './components/common/Footer';
+import ScrollProgress from './components/common/ScrollProgress';
+import LazyLoader from './components/common/LazyLoader';
+import ErrorBoundary from './components/common/ErrorBoundary';
+import { PerformanceMonitor } from './components/common/PerformanceMonitor';
+import Home from './pages/Home';
+
+const About = lazy(() => import('./pages/About'));
+const Projects = lazy(() => import('./pages/Projects'));
+const Services = lazy(() => import('./pages/Services'));
+const Contact = lazy(() => import('./pages/Contact'));
+const NotFound = lazy(() => import('./pages/NotFound'));
+const RestaurantWebsite = lazy(() => import('./pages/projects/RestaurantWebsite'));
+const MedicalClinic = lazy(() => import('./pages/projects/MedicalClinic'));
+const EcommerceStore = lazy(() => import('./pages/projects/EcommerceStore'));
+const AdminDashboard = lazy(() => import('./pages/projects/AdminDashboard'));
+const SaasLanding = lazy(() => import('./pages/projects/SaasLanding'));
+const RestaurantDemo = lazy(() => import('./pages/demos/RestaurantDemo'));
+const MedicalClinicDemo = lazy(() => import('./pages/demos/MedicalClinicDemo'));
+const EcommerceDemo = lazy(() => import('./pages/demos/EcommerceDemo'));
+const AdminDashboardDemo = lazy(() => import('./pages/demos/AdminDashboardDemo'));
+const SaasLandingDemo = lazy(() => import('./pages/demos/SaasLandingDemo'));
+const RestaurantAdminLogin = lazy(() => import('./pages/demos/RestaurantAdminLogin'));
+const RestaurantAdminDashboard = lazy(() => import('./pages/demos/RestaurantAdminDashboard'));
+const MedicalAdminLogin = lazy(() => import('./pages/demos/MedicalAdminLogin'));
+const MedicalAdminDashboard = lazy(() => import('./pages/demos/MedicalAdminDashboard'));
+const EcommerceAdminLogin = lazy(() => import('./pages/demos/EcommerceAdminLogin'));
+const EcommerceAdminDashboard = lazy(() => import('./pages/demos/EcommerceAdminDashboard'));
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    // Scroll to top instantly on route change
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    
+    // Also scroll any scrollable containers to top
+    document.querySelectorAll('[data-scroll-container]').forEach(el => {
+      el.scrollTop = 0;
+    });
+  }, [pathname]);
+
+  return null;
+}
+
+function App() {
+  const location = useLocation();
+  const isDemoPage = location.pathname.startsWith('/demos/');
+  const isMedicalCaseStudy = location.pathname === '/projects/medical-clinic';
+
+  return (
+    <HelmetProvider>
+      <AuthProvider>
+        <CartProvider>
+          <ScrollToTop />
+          <Toaster position="top-right" toastOptions={{ duration: 3000 }} />
+          {import.meta.env.DEV && <PerformanceMonitor />}
+          <div className="min-h-screen flex flex-col bg-[#090C15] text-slate-100">
+            <ScrollProgress />
+            {!isDemoPage && <Navbar />}
+            <main className="flex-grow">
+              <ErrorBoundary>
+                <Suspense fallback={<LazyLoader />}>
+                  <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/about" element={<About />} />
+                    <Route path="/projects" element={<Projects />} />
+                    <Route path="/projects/restaurant-website" element={<RestaurantWebsite />} />
+                    <Route path="/projects/medical-clinic" element={<MedicalClinic />} />
+                    <Route path="/projects/ecommerce-store" element={<EcommerceStore />} />
+                    <Route path="/projects/admin-dashboard" element={<AdminDashboard />} />
+                    <Route path="/projects/saas-landing" element={<SaasLanding />} />
+                    <Route path="/demos/restaurant" element={<RestaurantDemo />} />
+                    <Route path="/demos/restaurant-admin-login" element={<RestaurantAdminLogin />} />
+                    <Route path="/demos/restaurant-admin" element={<RestaurantAdminDashboard />} />
+                    <Route path="/demos/medical-clinic" element={<MedicalClinicDemo />} />
+                    <Route path="/demos/medical-admin-login" element={<MedicalAdminLogin />} />
+                    <Route path="/demos/medical-admin" element={<MedicalAdminDashboard />} />
+                    <Route path="/demos/ecommerce" element={<EcommerceDemo />} />
+                    <Route path="/demos/ecommerce-admin-login" element={<EcommerceAdminLogin />} />
+                    <Route path="/demos/ecommerce-admin" element={<EcommerceAdminDashboard />} />
+                    <Route path="/demos/admin-dashboard" element={<AdminDashboardDemo />} />
+                    <Route path="/demos/saas-landing" element={<SaasLandingDemo />} />
+                    <Route path="/services" element={<Services />} />
+                    <Route path="/contact" element={<Contact />} />
+                    <Route path="*" element={<NotFound />} />
+                  </Routes>
+                </Suspense>
+              </ErrorBoundary>
+            </main>
+            {!isDemoPage && (
+              <div className={isMedicalCaseStudy ? 'lg:ml-80' : ''}>
+                <Footer />
+              </div>
+            )}
+          </div>
+        </CartProvider>
+      </AuthProvider>
+    </HelmetProvider>
+  );
+}
+
+function AppWrapper() {
+  return (
+    <Router>
+      <App />
+    </Router>
+  );
+}
+
+export default AppWrapper;
