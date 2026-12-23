@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaUserMd, FaStar, FaPhone, FaClock, FaCalendarAlt, FaHospital, FaAmbulance, FaStethoscope, FaHeartbeat, FaBrain, FaBone, FaChild, FaEye, FaTimes, FaCheckCircle, FaUsers, FaFilter, FaSearch, FaArrowLeft, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import SEO from '../../components/common/SEO';
 
 const MedicalClinicDemo = () => {
   const [currentPage, setCurrentPage] = useState('home');
@@ -106,6 +107,11 @@ const MedicalClinicDemo = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-green-50 dark:from-gray-900 dark:to-gray-800">
+      <SEO
+        title="HealthCare Plus Clinic - Live Interactive Demo"
+        description="Interactive medical clinic web app demo featuring doctor profiles, department services, emergency hotline, and online appointment booking."
+        keywords="medical clinic demo, doctor appointment booking, healthcare website, react"
+      />
       <NavBar />
 
       {currentPage === 'home' && (

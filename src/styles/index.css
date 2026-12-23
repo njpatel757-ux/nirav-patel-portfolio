@@ -93,6 +93,7 @@
   color-scheme: light;
   background-color: #ffffff;
   color: #111827;
+  scroll-padding-top: 7rem;
 }
 
 .light-page input,

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheck, FaRocket, FaUsers, FaChartBar, FaStar, FaTimes, FaChevronDown, FaPlay, FaArrowLeft } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import SEO from '../../components/common/SEO';
 
 const SaasLandingDemo = () => {
   const [currentPage, setCurrentPage] = useState('home');
@@ -67,6 +68,11 @@ const SaasLandingDemo = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-gray-900 dark:to-gray-800">
+      <SEO
+        title="TaskFlow SaaS Landing Page - Live Interactive Demo"
+        description="High-converting productivity SaaS landing page demo featuring feature highlights, pricing comparison tiers, testimonials, FAQ accordion, and trial signup."
+        keywords="saas landing page demo, pricing table, faq accordion, productivity app"
+      />
       <NavBar />
 
       {currentPage === 'home' && (

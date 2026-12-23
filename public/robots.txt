@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://niravpatel.dev/sitemap.xml
+Sitemap: https://delightful-paprenjak-e6f81b.netlify.app/sitemap.xml

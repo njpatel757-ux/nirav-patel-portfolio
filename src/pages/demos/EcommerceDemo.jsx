@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaShoppingCart, FaHeart, FaSearch, FaTimes, FaUser, FaStar, FaFilter, FaTruck, FaShieldAlt, FaUndo, FaHeadset, FaUsers, FaCheckCircle, FaArrowLeft, FaChevronLeft, FaChevronRight, FaTag } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import SEO from '../../components/common/SEO';
 
 const EcommerceDemo = () => {
   const [currentPage, setCurrentPage] = useState('home');
@@ -129,6 +130,11 @@ const EcommerceDemo = () => {
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
+      <SEO
+        title="StyleHub Fashion Store - Live E-commerce Demo"
+        description="Interactive e-commerce web app demo featuring product catalog, category filtering, search, wishlist, shopping cart drawer, and checkout flow."
+        keywords="ecommerce demo, fashion store, shopping cart, react context api"
+      />
       <NavBar />
 
       {currentPage === 'home' && (

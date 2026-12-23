@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaUsers, FaDollarSign, FaShoppingBag, FaChartLine, FaBell, FaSearch, FaCog, FaSignOutAlt, FaEllipsisV, FaArrowUp, FaArrowDown, FaDownload, FaFilter, FaHome, FaBox, FaChartBar, FaEnvelope, FaCalendar, FaFile, FaTimes, FaCheckCircle, FaClock, FaExclamationTriangle, FaArrowLeft, FaBars, FaMoon, FaSun, FaEdit, FaTrash, FaPlus, FaEye } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import SEO from '../../components/common/SEO';
 
 const AdminDashboardDemo = () => {
   const [selectedPeriod, setSelectedPeriod] = useState('week');
@@ -32,6 +33,9 @@ const AdminDashboardDemo = () => {
     } else {
       document.documentElement.classList.remove('dark');
     }
+    return () => {
+      document.documentElement.classList.remove('dark');
+    };
   }, [darkMode]);
 
   useEffect(() => {
@@ -132,6 +136,11 @@ const AdminDashboardDemo = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-indigo-900/20 dark:to-purple-900/20">
+      <SEO
+        title="CloudMetrics Admin Dashboard - Live SaaS Demo"
+        description="Interactive SaaS admin dashboard demo with analytics KPIs, user and product management, orders tracking, calendar events, and reporting."
+        keywords="admin dashboard demo, saas analytics, user management, react dashboard"
+      />
       {/* Top Navigation */}
       <nav className="bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl border-b dark:border-gray-700 sticky top-0 z-50 shadow-lg">
         <div className="px-4 sm:px-6 py-3 sm:py-4">
