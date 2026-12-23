@@ -53,7 +53,9 @@ function ScrollToTop() {
 function App() {
   const location = useLocation();
   const isDemoPage = location.pathname.startsWith('/demos/');
+  const isProjectCaseStudy = location.pathname.startsWith('/projects/') && location.pathname !== '/projects';
   const isMedicalCaseStudy = location.pathname === '/projects/medical-clinic';
+  const isLightPage = isDemoPage || isProjectCaseStudy;
 
   return (
     <HelmetProvider>
@@ -62,7 +64,7 @@ function App() {
           <ScrollToTop />
           <Toaster position="top-right" toastOptions={{ duration: 3000 }} />
           {import.meta.env.DEV && <PerformanceMonitor />}
-          <div className="min-h-screen flex flex-col bg-[#090C15] text-slate-100">
+          <div className={`min-h-screen flex flex-col overflow-x-clip ${isLightPage ? 'light-page bg-white text-gray-900' : 'bg-[#090C15] text-slate-100'}`}>
             <ScrollProgress />
             {!isDemoPage && <Navbar />}
             <main className="flex-grow">

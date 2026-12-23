@@ -87,3 +87,22 @@
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(to bottom, #818CF8, #E7C873);
 }
+
+/* Scoped crisp light-surface contrast for all /projects/* case studies & /demos/* interactive apps */
+.light-page {
+  color-scheme: light;
+  background-color: #ffffff;
+  color: #111827;
+}
+
+.light-page input,
+.light-page select,
+.light-page textarea {
+  color: #111827;
+}
+
+.light-page input::placeholder,
+.light-page textarea::placeholder {
+  color: #6b7280;
+}
+
