@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheck, FaRocket, FaUsers, FaChartBar, FaStar, FaTimes, FaChevronDown, FaPlay, FaArrowLeft } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import SEO from '../../components/common/SEO';
 
 const SaasLandingDemo = () => {
@@ -365,30 +366,39 @@ const SaasLandingDemo = () => {
 
       {currentPage === 'signup' && (
         <div className="max-w-md mx-auto px-4 py-20">
-          <h2 className="text-4xl font-bold text-center mb-8">Start Your Free Trial</h2>
-          <form className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-2xl">
-            <div className="mb-6">
-              <label className="block mb-2 font-semibold">Full Name</label>
-              <input type="text" className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="John Doe" />
+          <h2 className="text-4xl font-bold text-center text-gray-900 mb-3">Start Your Free Trial</h2>
+          <p className="text-center text-gray-600 mb-8 text-sm">14 days full access to all Pro features. No credit card required.</p>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              toast.success('Welcome to TaskFlow! Your 14-day free trial is ready (demo).');
+              setEmail('');
+              e.currentTarget.reset();
+            }}
+            className="bg-white rounded-2xl p-8 shadow-xl border border-gray-100"
+          >
+            <div className="mb-5">
+              <label className="block mb-2 text-sm font-semibold text-gray-700">Full Name *</label>
+              <input type="text" required className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100 outline-none transition" placeholder="John Doe" />
+            </div>
+            <div className="mb-5">
+              <label className="block mb-2 text-sm font-semibold text-gray-700">Email *</label>
+              <input type="email" required value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100 outline-none transition" placeholder="john@example.com" />
+            </div>
+            <div className="mb-5">
+              <label className="block mb-2 text-sm font-semibold text-gray-700">Password *</label>
+              <input type="password" required minLength={6} className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100 outline-none transition" placeholder="••••••••" />
             </div>
             <div className="mb-6">
-              <label className="block mb-2 font-semibold">Email</label>
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="john@example.com" />
-            </div>
-            <div className="mb-6">
-              <label className="block mb-2 font-semibold">Password</label>
-              <input type="password" className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="••••••••" />
-            </div>
-            <div className="mb-6">
-              <label className="block mb-2 font-semibold">Company Size</label>
-              <select className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700">
+              <label className="block mb-2 text-sm font-semibold text-gray-700">Company Size</label>
+              <select className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-cyan-500 focus:ring-2 focus:ring-cyan-100 outline-none transition">
                 <option>1-10 employees</option>
                 <option>11-50 employees</option>
                 <option>51-200 employees</option>
                 <option>200+ employees</option>
               </select>
             </div>
-            <button type="submit" className="w-full bg-cyan-600 text-white py-4 rounded-lg font-bold text-lg hover:bg-cyan-700">
+            <button type="submit" className="w-full bg-cyan-600 text-white py-3.5 rounded-xl font-bold text-base hover:bg-cyan-700 shadow-md shadow-cyan-600/20 transition">
               Start Free Trial
             </button>
             <p className="text-center text-sm text-gray-500 mt-4">

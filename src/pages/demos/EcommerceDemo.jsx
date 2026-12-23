@@ -51,9 +51,9 @@ const EcommerceDemo = () => {
   const addToCart = (product, size = 'M', color = product.colors[0]) => {
     const existing = cart.find(item => item.id === product.id && item.size === size && item.color === color);
     if (existing) {
-      setCart(cart.map(item => item.id === product.id && item.size === size && item.color === color ? {...item, qty: item.qty + 1} : item));
+      setCart(cart.map(item => item.id === product.id && item.size === size && item.color === color ? { ...item, qty: item.qty + 1 } : item));
     } else {
-      setCart([...cart, {...product, qty: 1, size, color}]);
+      setCart([...cart, { ...product, qty: 1, size, color }]);
     }
   };
 
@@ -66,9 +66,9 @@ const EcommerceDemo = () => {
       removeFromCart(id, size, color);
       return;
     }
-    setCart(cart.map(item => 
-      item.id === id && item.size === size && item.color === color 
-        ? {...item, qty: newQty} 
+    setCart(cart.map(item =>
+      item.id === id && item.size === size && item.color === color
+        ? { ...item, qty: newQty }
         : item
     ));
   };
@@ -156,7 +156,7 @@ const EcommerceDemo = () => {
                   src={heroSlides[heroSlide].bgImage}
                   alt="Background"
                   className="w-full h-full object-cover"
-                  animate={{ 
+                  animate={{
                     scale: [1, 1.1, 1],
                     rotate: [0, -3, 0]
                   }}
@@ -168,7 +168,7 @@ const EcommerceDemo = () => {
                   className="absolute inset-0 bg-gradient-to-br from-purple-900/30 via-pink-900/25 to-purple-900/30"
                 />
                 <motion.div
-                  animate={{ 
+                  animate={{
                     backgroundPosition: ['0% 0%', '100% 100%'],
                     opacity: [0.05, 0.1, 0.05]
                   }}
@@ -206,7 +206,7 @@ const EcommerceDemo = () => {
                     />
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent to-purple-900/50" />
                   </motion.div>
-                  
+
                   {/* Right Half - Content Slide In */}
                   <motion.div
                     initial={{ x: '100%' }}
@@ -225,7 +225,7 @@ const EcommerceDemo = () => {
                         backgroundSize: '50px 50px'
                       }}
                     />
-                    
+
                     {/* Floating Price Tags */}
                     <motion.div
                       animate={{ y: [0, -20, 0], rotate: [-5, 5, -5] }}
@@ -582,7 +582,7 @@ const EcommerceDemo = () => {
                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                   <FaFilter /> Filters
                 </h3>
-                
+
                 {/* Search */}
                 <div className="mb-6">
                   <label className="block text-sm font-semibold mb-2">Search Products</label>
@@ -1002,6 +1002,9 @@ const EcommerceDemo = () => {
                 <a href="#" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaUser /></a>
                 <a href="#" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaHeart /></a>
                 <a href="#" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaShoppingCart /></a>
+                <button type="button" onClick={() => setCurrentPage('account')} aria-label="My Account" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaUser /></button>
+                <button type="button" onClick={() => setCurrentPage('wishlist')} aria-label="Wishlist" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaHeart /></button>
+                <button type="button" onClick={() => setShowCart(true)} aria-label="Shopping Cart" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaShoppingCart /></button>
               </div>
             </div>
             <div>

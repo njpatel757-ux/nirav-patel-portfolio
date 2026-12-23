@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaUsers, FaDollarSign, FaShoppingBag, FaChartLine, FaBell, FaSearch, FaCog, FaSignOutAlt, FaEllipsisV, FaArrowUp, FaArrowDown, FaDownload, FaFilter, FaHome, FaBox, FaChartBar, FaEnvelope, FaCalendar, FaFile, FaTimes, FaCheckCircle, FaClock, FaExclamationTriangle, FaArrowLeft, FaBars, FaMoon, FaSun, FaEdit, FaTrash, FaPlus, FaEye } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import SEO from '../../components/common/SEO';
 
 const AdminDashboardDemo = () => {
@@ -596,9 +597,9 @@ const AdminDashboardDemo = () => {
               <p className="text-xs text-gray-500 mt-1">Built by Nirav Patel</p>
             </div>
             <div className="flex gap-6 text-sm text-gray-600 dark:text-gray-400">
-              <a href="#" className="hover:text-indigo-600 transition">Privacy Policy</a>
-              <a href="#" className="hover:text-indigo-600 transition">Terms of Service</a>
-              <a href="#" className="hover:text-indigo-600 transition">Support</a>
+              <button type="button" onClick={() => toast('Privacy Policy (demo modal placeholder)')} className="hover:text-indigo-600 transition">Privacy Policy</button>
+              <button type="button" onClick={() => toast('Terms of Service (demo modal placeholder)')} className="hover:text-indigo-600 transition">Terms of Service</button>
+              <button type="button" onClick={() => setSelectedPage('messages')} className="hover:text-indigo-600 transition">Support</button>
             </div>
           </div>
         </div>

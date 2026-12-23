@@ -147,13 +147,13 @@ const MedicalClinicDemo = () => {
                     alt="Hero"
                     className="w-full h-full object-cover brightness-110"
                   />
-                  
+
                   {/* Radial Spotlight Effect */}
                   <div className="absolute inset-0 bg-gradient-radial from-transparent via-black/20 to-black/60" />
-                  
+
                   {/* Animated Corner Spotlights */}
                   <motion.div
-                    animate={{ 
+                    animate={{
                       opacity: [0.3, 0.6, 0.3],
                       scale: [1, 1.4, 1]
                     }}
@@ -162,7 +162,7 @@ const MedicalClinicDemo = () => {
                     style={{ filter: 'blur(40px)' }}
                   />
                   <motion.div
-                    animate={{ 
+                    animate={{
                       opacity: [0.25, 0.5, 0.25],
                       scale: [1.2, 1, 1.2]
                     }}
@@ -175,19 +175,19 @@ const MedicalClinicDemo = () => {
                   {[...Array(12)].map((_, i) => (
                     <motion.div
                       key={i}
-                      animate={{ 
+                      animate={{
                         y: [0, -100 - i * 10, -200 - i * 15],
                         opacity: [0, 0.6, 0],
                         scale: [0.5, 1, 0.5]
                       }}
-                      transition={{ 
+                      transition={{
                         duration: 3 + i * 0.3,
                         repeat: Infinity,
                         delay: i * 0.4,
                         ease: "easeOut"
                       }}
                       className="absolute w-1 h-1 bg-white rounded-full"
-                      style={{ 
+                      style={{
                         left: `${15 + i * 7}%`,
                         bottom: '10%',
                         boxShadow: '0 0 10px rgba(255,255,255,0.5)'
@@ -197,7 +197,7 @@ const MedicalClinicDemo = () => {
                 </motion.div>
               </motion.div>
             </AnimatePresence>
-            
+
             <div className="relative h-full flex items-center">
               <div className="max-w-7xl mx-auto px-4 w-full">
                 <motion.div
@@ -387,7 +387,7 @@ const MedicalClinicDemo = () => {
                     <FaStar className="text-yellow-500" />
                     <span className="font-semibold">{doctor.rating}</span>
                   </div>
-                  <button onClick={(e) => { e.stopPropagation(); setAppointment({...appointment, doctor: doctor.name}); setCurrentPage('appointment'); }} className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 font-bold">
+                  <button onClick={(e) => { e.stopPropagation(); setAppointment({ ...appointment, doctor: doctor.name }); setCurrentPage('appointment'); }} className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 font-bold">
                     Book Appointment
                   </button>
                 </motion.div>
@@ -504,7 +504,7 @@ const MedicalClinicDemo = () => {
                 </div>
                 <div className="text-center">
                   <p className="text-lg font-bold text-blue-600 mb-3">₹{doctor.fee}</p>
-                  <button onClick={(e) => { e.stopPropagation(); setAppointment({...appointment, doctor: doctor.name}); setCurrentPage('appointment'); }} className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">
+                  <button onClick={(e) => { e.stopPropagation(); setAppointment({ ...appointment, doctor: doctor.name }); setCurrentPage('appointment'); }} className="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700">
                     Book Appointment
                   </button>
                 </div>
@@ -523,7 +523,7 @@ const MedicalClinicDemo = () => {
                 <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                   <FaFilter /> Filter Services
                 </h3>
-                
+
                 {/* Search */}
                 <div className="mb-6">
                   <label className="block text-sm font-semibold mb-2">Search Services</label>
@@ -692,7 +692,7 @@ const MedicalClinicDemo = () => {
           <form onSubmit={handleAppointment} className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-2xl">
             <div className="mb-6">
               <label className="block mb-2 font-semibold">Select Doctor *</label>
-              <select required value={appointment.doctor} onChange={(e) => setAppointment({...appointment, doctor: e.target.value})} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700">
+              <select required value={appointment.doctor} onChange={(e) => setAppointment({ ...appointment, doctor: e.target.value })} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700">
                 <option value="">Choose a doctor</option>
                 {doctors.map(d => <option key={d.id} value={d.name}>{d.name} - {d.specialty} (₹{d.fee})</option>)}
               </select>
@@ -700,30 +700,30 @@ const MedicalClinicDemo = () => {
             <div className="grid md:grid-cols-2 gap-6 mb-6">
               <div>
                 <label className="block mb-2 font-semibold">Full Name *</label>
-                <input type="text" required value={appointment.name} onChange={(e) => setAppointment({...appointment, name: e.target.value})} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="John Doe" />
+                <input type="text" required value={appointment.name} onChange={(e) => setAppointment({ ...appointment, name: e.target.value })} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="John Doe" />
               </div>
               <div>
                 <label className="block mb-2 font-semibold">Email *</label>
-                <input type="email" required value={appointment.email} onChange={(e) => setAppointment({...appointment, email: e.target.value})} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="john@example.com" />
+                <input type="email" required value={appointment.email} onChange={(e) => setAppointment({ ...appointment, email: e.target.value })} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="john@example.com" />
               </div>
             </div>
             <div className="mb-6">
               <label className="block mb-2 font-semibold">Phone Number *</label>
-              <input type="tel" required value={appointment.phone} onChange={(e) => setAppointment({...appointment, phone: e.target.value})} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="+91 98765 43210" />
+              <input type="tel" required value={appointment.phone} onChange={(e) => setAppointment({ ...appointment, phone: e.target.value })} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="+91 98765 43210" />
             </div>
             <div className="grid md:grid-cols-2 gap-6 mb-6">
               <div>
                 <label className="block mb-2 font-semibold">Preferred Date *</label>
-                <input type="date" required value={appointment.date} onChange={(e) => setAppointment({...appointment, date: e.target.value})} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
+                <input type="date" required value={appointment.date} onChange={(e) => setAppointment({ ...appointment, date: e.target.value })} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
               </div>
               <div>
                 <label className="block mb-2 font-semibold">Preferred Time *</label>
-                <input type="time" required value={appointment.time} onChange={(e) => setAppointment({...appointment, time: e.target.value})} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
+                <input type="time" required value={appointment.time} onChange={(e) => setAppointment({ ...appointment, time: e.target.value })} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
               </div>
             </div>
             <div className="mb-6">
               <label className="block mb-2 font-semibold">Symptoms / Reason for Visit</label>
-              <textarea rows="4" value={appointment.symptoms} onChange={(e) => setAppointment({...appointment, symptoms: e.target.value})} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="Describe your symptoms..."></textarea>
+              <textarea rows="4" value={appointment.symptoms} onChange={(e) => setAppointment({ ...appointment, symptoms: e.target.value })} className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" placeholder="Describe your symptoms..."></textarea>
             </div>
             <button type="submit" className="w-full bg-blue-600 text-white py-4 rounded-lg font-bold text-lg hover:bg-blue-700 transition">
               Confirm Appointment
@@ -846,7 +846,7 @@ const MedicalClinicDemo = () => {
                 <p><strong>Timings:</strong> {selectedDoctor.timings}</p>
                 <p><strong>Consultation Fee:</strong> <span className="text-2xl font-bold text-blue-600">₹{selectedDoctor.fee}</span></p>
               </div>
-              <button onClick={() => { setAppointment({...appointment, doctor: selectedDoctor.name}); setSelectedDoctor(null); setCurrentPage('appointment'); }} className="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700">
+              <button onClick={() => { setAppointment({ ...appointment, doctor: selectedDoctor.name }); setSelectedDoctor(null); setCurrentPage('appointment'); }} className="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700">
                 Book Appointment
               </button>
             </motion.div>
@@ -881,9 +881,9 @@ const MedicalClinicDemo = () => {
               </div>
               <p className="text-sm text-gray-400 mb-4">Your trusted partner in health. Providing quality medical care since 2005.</p>
               <div className="flex gap-3">
-                <a href="#" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaPhone /></a>
-                <a href="#" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaCalendarAlt /></a>
-                <a href="#" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaHospital /></a>
+                <a href="tel:+919876543210" aria-label="Call Emergency Hotline" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaPhone /></a>
+                <button type="button" onClick={() => setCurrentPage('appointment')} aria-label="Book Appointment" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaCalendarAlt /></button>
+                <button type="button" onClick={() => setCurrentPage('about')} aria-label="About HealthCare Plus" className="w-10 h-10 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"><FaHospital /></button>
               </div>
             </div>
             <div>
@@ -911,7 +911,7 @@ const MedicalClinicDemo = () => {
               <ul className="space-y-3 text-sm text-gray-400">
                 <li className="flex items-start gap-2"><FaPhone className="mt-1" /> +91 98765 43210</li>
                 <li className="flex items-start gap-2"><FaHospital className="mt-1" /> 123 Medical Center Road, Mumbai 400001</li>
-                <li className="flex items-start gap-2"><FaClock className="mt-1" /> Mon-Sat: 8 AM - 8 PM<br/>Emergency: 24/7</li>
+                <li className="flex items-start gap-2"><FaClock className="mt-1" /> Mon-Sat: 8 AM - 8 PM<br />Emergency: 24/7</li>
               </ul>
             </div>
           </div>
