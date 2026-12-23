@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaShoppingCart, FaHeart, FaSearch, FaTimes, FaUser, FaStar, FaFilter, FaTruck, FaShieldAlt, FaUndo, FaHeadset, FaUsers, FaCheckCircle, FaArrowLeft, FaChevronLeft, FaChevronRight, FaTag } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import SEO from '../../components/common/SEO';
 
 const EcommerceDemo = () => {
@@ -802,28 +803,38 @@ const EcommerceDemo = () => {
       )}
 
       {currentPage === 'contact' && (
-        <div className="max-w-3xl mx-auto px-4 py-12">
-          <h2 className="text-4xl font-bold mb-8 text-center">Contact Us</h2>
-          <form className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
-            <div className="grid md:grid-cols-2 gap-6 mb-6">
+        <div className="max-w-3xl mx-auto px-4 py-14 sm:py-20">
+          <div className="text-center mb-10">
+            <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">Contact Us</h2>
+            <p className="text-gray-600">Questions about orders, sizing, or returns? Send us a message anytime.</p>
+          </div>
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              toast.success('Thanks for reaching out! Our support team will reply within 24 hours.');
+              e.currentTarget.reset();
+            }}
+            className="bg-white rounded-2xl p-7 sm:p-9 shadow-md border border-gray-100"
+          >
+            <div className="grid md:grid-cols-2 gap-5 mb-5">
               <div>
-                <label className="block mb-2 font-semibold">Name</label>
-                <input type="text" className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
+                <label className="block mb-2 text-sm font-semibold text-gray-700">Name *</label>
+                <input type="text" required placeholder="Your full name" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-purple-500 focus:ring-2 focus:ring-purple-100 outline-none transition" />
               </div>
               <div>
-                <label className="block mb-2 font-semibold">Email</label>
-                <input type="email" className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
+                <label className="block mb-2 text-sm font-semibold text-gray-700">Email *</label>
+                <input type="email" required placeholder="you@example.com" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-purple-500 focus:ring-2 focus:ring-purple-100 outline-none transition" />
               </div>
             </div>
-            <div className="mb-6">
-              <label className="block mb-2 font-semibold">Subject</label>
-              <input type="text" className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
+            <div className="mb-5">
+              <label className="block mb-2 text-sm font-semibold text-gray-700">Subject *</label>
+              <input type="text" required placeholder="Order inquiry or feedback" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-purple-500 focus:ring-2 focus:ring-purple-100 outline-none transition" />
             </div>
             <div className="mb-6">
-              <label className="block mb-2 font-semibold">Message</label>
-              <textarea rows="5" className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700"></textarea>
+              <label className="block mb-2 text-sm font-semibold text-gray-700">Message *</label>
+              <textarea rows="5" required placeholder="How can we help you today?" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-purple-500 focus:ring-2 focus:ring-purple-100 outline-none transition resize-none"></textarea>
             </div>
-            <button className="w-full bg-purple-600 text-white py-3 rounded-lg font-bold hover:bg-purple-700">
+            <button type="submit" className="w-full bg-purple-600 text-white py-3.5 rounded-xl font-bold hover:bg-purple-700 shadow-md shadow-purple-600/20 transition">
               Send Message
             </button>
           </form>

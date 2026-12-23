@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaUserMd, FaStar, FaPhone, FaClock, FaCalendarAlt, FaHospital, FaAmbulance, FaStethoscope, FaHeartbeat, FaBrain, FaBone, FaChild, FaEye, FaTimes, FaCheckCircle, FaUsers, FaFilter, FaSearch, FaArrowLeft, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import { Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
 import SEO from '../../components/common/SEO';
 
 const MedicalClinicDemo = () => {
@@ -732,57 +733,91 @@ const MedicalClinicDemo = () => {
       )}
 
       {currentPage === 'contact' && (
-        <div className="max-w-7xl mx-auto px-4 py-12">
-          <h2 className="text-5xl font-bold mb-12 text-center">Contact Us</h2>
-          <div className="grid md:grid-cols-2 gap-12">
-            <div>
-              <h3 className="text-2xl font-bold mb-6">Get In Touch</h3>
-              <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <FaPhone className="text-3xl text-blue-600 mt-1" />
-                  <div>
-                    <p className="font-semibold text-lg">Emergency Hotline</p>
-                    <p className="text-gray-600 dark:text-gray-400">+91 98765 43210</p>
-                    <p className="text-sm text-gray-500">24/7 Available</p>
-                  </div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="inline-block px-4 py-1.5 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
+              Patient Support
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-bold text-gray-900 mb-3">Contact Us</h2>
+            <p className="text-gray-600 text-base sm:text-lg">
+              Have a question about appointments, departments, or emergency care? Reach out and our team will respond promptly.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-12 gap-8 items-stretch">
+            <div className="md:col-span-5 flex flex-col gap-5">
+              <div className="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex items-start gap-4">
+                <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+                  <FaPhone className="text-xl" />
                 </div>
-                <div className="flex items-start gap-4">
-                  <FaHospital className="text-3xl text-blue-600 mt-1" />
-                  <div>
-                    <p className="font-semibold text-lg">Address</p>
-                    <p className="text-gray-600 dark:text-gray-400">123 Medical Center Road</p>
-                    <p className="text-gray-600 dark:text-gray-400">Mumbai, Maharashtra 400001</p>
-                  </div>
+                <div>
+                  <p className="font-bold text-gray-900 text-base mb-0.5">Emergency Hotline</p>
+                  <p className="text-gray-700 font-medium">+91 98765 43210</p>
+                  <p className="text-xs text-emerald-600 font-semibold mt-1">24/7 Available</p>
                 </div>
-                <div className="flex items-start gap-4">
-                  <FaClock className="text-3xl text-blue-600 mt-1" />
-                  <div>
-                    <p className="font-semibold text-lg">Working Hours</p>
-                    <p className="text-gray-600 dark:text-gray-400">Mon-Sat: 8 AM - 8 PM</p>
-                    <p className="text-gray-600 dark:text-gray-400">Sunday: 9 AM - 5 PM</p>
-                    <p className="text-sm text-red-600 font-semibold mt-1">Emergency: 24/7</p>
-                  </div>
+              </div>
+              <div className="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex items-start gap-4">
+                <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+                  <FaHospital className="text-xl" />
                 </div>
+                <div>
+                  <p className="font-bold text-gray-900 text-base mb-0.5">Clinic Address</p>
+                  <p className="text-gray-600 text-sm">123 Medical Center Road</p>
+                  <p className="text-gray-600 text-sm">Mumbai, Maharashtra 400001</p>
+                </div>
+              </div>
+              <div className="bg-white rounded-2xl p-6 shadow-md border border-gray-100 flex items-start gap-4">
+                <div className="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center flex-shrink-0">
+                  <FaClock className="text-xl" />
+                </div>
+                <div>
+                  <p className="font-bold text-gray-900 text-base mb-0.5">Working Hours</p>
+                  <p className="text-gray-600 text-sm">Mon–Sat: 8:00 AM – 8:00 PM</p>
+                  <p className="text-gray-600 text-sm">Sunday: 9:00 AM – 5:00 PM</p>
+                  <p className="text-xs text-red-600 font-semibold mt-1">Emergency Care: 24/7</p>
+                </div>
+              </div>
+              <div className="bg-gradient-to-br from-blue-600 to-cyan-600 rounded-2xl p-6 text-white shadow-md mt-auto">
+                <p className="font-bold text-lg mb-1">Need an urgent appointment?</p>
+                <p className="text-blue-100 text-sm mb-4">Skip the queue and book your consultation online in under a minute.</p>
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage('appointment')}
+                  className="px-5 py-2.5 bg-white text-blue-700 rounded-xl text-sm font-semibold hover:bg-blue-50 transition"
+                >
+                  Book Appointment
+                </button>
               </div>
             </div>
-            <form className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
-              <div className="mb-6">
-                <label className="block mb-2 font-semibold">Name</label>
-                <input type="text" className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                toast.success('Message sent! Our clinic team will contact you shortly.');
+                e.currentTarget.reset();
+              }}
+              className="md:col-span-7 bg-white rounded-2xl p-7 sm:p-9 shadow-md border border-gray-100 flex flex-col justify-between"
+            >
+              <div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-6">Send Us a Message</h3>
+                <div className="grid sm:grid-cols-2 gap-5 mb-5">
+                  <div>
+                    <label className="block mb-2 text-sm font-semibold text-gray-700">Name *</label>
+                    <input type="text" required placeholder="Your full name" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition" />
+                  </div>
+                  <div>
+                    <label className="block mb-2 text-sm font-semibold text-gray-700">Email *</label>
+                    <input type="email" required placeholder="you@example.com" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition" />
+                  </div>
+                </div>
+                <div className="mb-5">
+                  <label className="block mb-2 text-sm font-semibold text-gray-700">Subject *</label>
+                  <input type="text" required placeholder="How can we help you?" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition" />
+                </div>
+                <div className="mb-6">
+                  <label className="block mb-2 text-sm font-semibold text-gray-700">Message *</label>
+                  <textarea rows="5" required placeholder="Share details about your inquiry..." className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-blue-500 focus:ring-2 focus:ring-blue-100 outline-none transition resize-none"></textarea>
+                </div>
               </div>
-              <div className="mb-6">
-                <label className="block mb-2 font-semibold">Email</label>
-                <input type="email" className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
-              </div>
-              <div className="mb-6">
-                <label className="block mb-2 font-semibold">Subject</label>
-                <input type="text" className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
-              </div>
-              <div className="mb-6">
-                <label className="block mb-2 font-semibold">Message</label>
-                <textarea rows="4" className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700"></textarea>
-              </div>
-              <button className="w-full bg-blue-600 text-white py-3 rounded-lg font-bold hover:bg-blue-700">
+              <button type="submit" className="w-full bg-blue-600 text-white py-3.5 rounded-xl font-bold hover:bg-blue-700 shadow-md shadow-blue-600/20 transition">
                 Send Message
               </button>
             </form>

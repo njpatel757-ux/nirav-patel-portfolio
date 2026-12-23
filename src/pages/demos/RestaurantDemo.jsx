@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaPhone, FaMapMarkerAlt, FaClock, FaStar, FaUser, FaCalendar, FaUsers, FaUtensils, FaWifi, FaParking, FaMusic, FaTimes, FaChevronLeft, FaChevronRight, FaFacebook, FaInstagram, FaTwitter, FaEnvelope, FaCheckCircle, FaShieldAlt, FaAward, FaLeaf, FaFilter, FaSearch, FaArrowLeft } from 'react-icons/fa';
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
+import toast from 'react-hot-toast';
 
 const RestaurantDemo = () => {
   const [currentPage, setCurrentPage] = useState('home');
@@ -754,20 +755,27 @@ const RestaurantDemo = () => {
                 <p className="text-gray-500">Map Integration</p>
               </div>
             </div>
-            <form className="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-lg">
-              <div className="mb-6">
-                <label className="block mb-2 font-semibold">Name</label>
-                <input type="text" className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                toast.success('Message sent! Spice Garden will reply shortly.');
+                e.currentTarget.reset();
+              }}
+              className="bg-white rounded-2xl p-8 shadow-md border border-gray-100"
+            >
+              <div className="mb-5">
+                <label className="block mb-2 text-sm font-semibold text-gray-700">Name *</label>
+                <input type="text" required placeholder="Your full name" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none transition" />
+              </div>
+              <div className="mb-5">
+                <label className="block mb-2 text-sm font-semibold text-gray-700">Email *</label>
+                <input type="email" required placeholder="you@example.com" className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none transition" />
               </div>
               <div className="mb-6">
-                <label className="block mb-2 font-semibold">Email</label>
-                <input type="email" className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700" />
+                <label className="block mb-2 text-sm font-semibold text-gray-700">Message *</label>
+                <textarea rows="5" required placeholder="Ask about catering, private dining, or table availability..." className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 focus:bg-white focus:border-orange-500 focus:ring-2 focus:ring-orange-100 outline-none transition resize-none"></textarea>
               </div>
-              <div className="mb-6">
-                <label className="block mb-2 font-semibold">Message</label>
-                <textarea rows="5" className="w-full px-4 py-3 rounded-lg border dark:bg-gray-700"></textarea>
-              </div>
-              <button className="w-full bg-orange-600 text-white py-3 rounded-lg font-bold hover:bg-orange-700">
+              <button type="submit" className="w-full bg-orange-600 text-white py-3.5 rounded-xl font-bold hover:bg-orange-700 shadow-md shadow-orange-600/20 transition">
                 Send Message
               </button>
             </form>
