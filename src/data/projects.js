@@ -182,5 +182,28 @@ export const projects = [
     demoUrl: "/demos/ironvault-gym",
     githubUrl: "#",
     featured: false
+  },
+  {
+    id: 9,
+    title: "AURA ESTATES Luxury Real Estate",
+    slug: "aura-estates",
+    category: "Real Estate",
+    description: "Ultra-luxury penthouse and villa showcase with 3D residence carousel, architectural masonry gallery, and live mortgage estimator",
+    problem: "Private-client brokerage needed an editorial digital showcase worthy of $10M+ penthouses while helping buyers model jumbo financing",
+    solution: "Built a dark bronze architectural platform with spring-animated 3D carousel slides, filterable masonry cards, Quick View & tour modals, and an interactive mortgage calculator",
+    image: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80",
+    tags: ["React", "3D Slider", "Masonry", "Calculator"],
+    features: [
+      "Interactive 3D perspective flagship residence carousel",
+      "Filterable architectural masonry gallery with bronze corner reveals",
+      "Click-safe Quick View and Private Viewing booking modals",
+      "Real-time jumbo mortgage & monthly obligation estimator",
+      "Visual principal, tax, and insurance allocation bar",
+      "Obsidian & champagne bronze luxury editorial design"
+    ],
+    liveUrl: "#",
+    demoUrl: "/demos/aura-estates",
+    githubUrl: "#",
+    featured: true
   }
 ];

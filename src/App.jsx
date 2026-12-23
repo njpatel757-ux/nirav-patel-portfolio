@@ -39,6 +39,8 @@ const DiamondAtelier = lazy(() => import('./pages/projects/DiamondAtelier'));
 const DiamondAtelierDemo = lazy(() => import('./pages/demos/DiamondAtelierDemo'));
 const IronVault = lazy(() => import('./pages/projects/IronVault'));
 const IronVaultDemo = lazy(() => import('./pages/demos/IronVaultDemo'));
+const AuraEstates = lazy(() => import('./pages/projects/AuraEstates'));
+const AuraEstatesDemo = lazy(() => import('./pages/demos/AuraEstatesDemo'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -59,9 +61,9 @@ function ScrollToTop() {
 function App() {
   const location = useLocation();
   const isDemoPage = location.pathname.startsWith('/demos/');
-  const isProjectCaseStudy = location.pathname.startsWith('/projects/') && location.pathname !== '/projects' && !['/projects/luxury-showroom', '/projects/diamond-atelier', '/projects/ironvault-gym'].includes(location.pathname);
+  const isProjectCaseStudy = location.pathname.startsWith('/projects/') && location.pathname !== '/projects' && !['/projects/luxury-showroom', '/projects/diamond-atelier', '/projects/ironvault-gym', '/projects/aura-estates'].includes(location.pathname);
   const isMedicalCaseStudy = location.pathname === '/projects/medical-clinic';
-  const isDarkDemo = ['/demos/luxury-showroom', '/demos/diamond-atelier', '/demos/ironvault-gym'].includes(location.pathname);
+  const isDarkDemo = ['/demos/luxury-showroom', '/demos/diamond-atelier', '/demos/ironvault-gym', '/demos/aura-estates'].includes(location.pathname);
   const isLightPage = (isDemoPage && !isDarkDemo) || isProjectCaseStudy;
 
   return (
@@ -92,6 +94,8 @@ function App() {
                     <Route path="/demos/diamond-atelier" element={<DiamondAtelierDemo />} />
                     <Route path="/projects/ironvault-gym" element={<IronVault />} />
                     <Route path="/demos/ironvault-gym" element={<IronVaultDemo />} />
+                    <Route path="/projects/aura-estates" element={<AuraEstates />} />
+                    <Route path="/demos/aura-estates" element={<AuraEstatesDemo />} />
                     <Route path="/demos/restaurant" element={<RestaurantDemo />} />
                     <Route path="/demos/restaurant-admin-login" element={<RestaurantAdminLogin />} />
                     <Route path="/demos/restaurant-admin" element={<RestaurantAdminDashboard />} />
