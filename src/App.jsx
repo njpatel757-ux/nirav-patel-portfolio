@@ -33,6 +33,8 @@ const MedicalAdminLogin = lazy(() => import('./pages/demos/MedicalAdminLogin'));
 const MedicalAdminDashboard = lazy(() => import('./pages/demos/MedicalAdminDashboard'));
 const EcommerceAdminLogin = lazy(() => import('./pages/demos/EcommerceAdminLogin'));
 const EcommerceAdminDashboard = lazy(() => import('./pages/demos/EcommerceAdminDashboard'));
+const LuxuryShowroom = lazy(() => import('./pages/projects/LuxuryShowroom'));
+const LuxuryShowroomDemo = lazy(() => import('./pages/demos/LuxuryShowroomDemo'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -53,9 +55,10 @@ function ScrollToTop() {
 function App() {
   const location = useLocation();
   const isDemoPage = location.pathname.startsWith('/demos/');
-  const isProjectCaseStudy = location.pathname.startsWith('/projects/') && location.pathname !== '/projects';
+  const isProjectCaseStudy = location.pathname.startsWith('/projects/') && location.pathname !== '/projects' && location.pathname !== '/projects/luxury-showroom';
   const isMedicalCaseStudy = location.pathname === '/projects/medical-clinic';
-  const isLightPage = isDemoPage || isProjectCaseStudy;
+  const isDarkDemo = location.pathname === '/demos/luxury-showroom';
+  const isLightPage = (isDemoPage && !isDarkDemo) || isProjectCaseStudy;
 
   return (
     <HelmetProvider>
@@ -79,6 +82,8 @@ function App() {
                     <Route path="/projects/ecommerce-store" element={<EcommerceStore />} />
                     <Route path="/projects/admin-dashboard" element={<AdminDashboard />} />
                     <Route path="/projects/saas-landing" element={<SaasLanding />} />
+                    <Route path="/projects/luxury-showroom" element={<LuxuryShowroom />} />
+                    <Route path="/demos/luxury-showroom" element={<LuxuryShowroomDemo />} />
                     <Route path="/demos/restaurant" element={<RestaurantDemo />} />
                     <Route path="/demos/restaurant-admin-login" element={<RestaurantAdminLogin />} />
                     <Route path="/demos/restaurant-admin" element={<RestaurantAdminDashboard />} />

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { FaGithub, FaExternalLinkAlt, FaArrowRight } from 'react-icons/fa';
+import Tilt3DCard from '../common/Tilt3DCard';
 import { siteConfig } from '../../config/siteConfig';
 
 const ProjectCard = ({ project, index }) => {
@@ -13,7 +14,12 @@ const ProjectCard = ({ project, index }) => {
       whileHover={{ y: -5 }}
       className="h-full"
     >
-      <div className="h-full flex flex-col bg-[#101627]/90 border border-indigo-200/[0.11] hover:border-amber-300/35 rounded-2xl overflow-hidden transition-all duration-300 shadow-xl shadow-black/30 group">
+      <Tilt3DCard
+        maxTilt={8}
+        glareColor="rgba(212, 175, 55, 0.16)"
+        className="h-full rounded-2xl"
+      >
+        <div className="h-full flex flex-col bg-[#101627]/90 border border-indigo-200/[0.11] hover:border-amber-300/35 rounded-2xl overflow-hidden transition-all duration-300 shadow-xl shadow-black/30 group">
         <div className="relative overflow-hidden">
           <img
             src={project.image}
@@ -78,7 +84,8 @@ const ProjectCard = ({ project, index }) => {
             <FaArrowRight className="text-xs transition-transform duration-200 group-hover/btn:translate-x-0.5" />
           </Link>
         </div>
-      </div>
+        </div>
+      </Tilt3DCard>
     </motion.div>
   );
 };

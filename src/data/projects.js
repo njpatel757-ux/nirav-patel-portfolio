@@ -113,5 +113,28 @@ export const projects = [
     demoUrl: "/demos/saas-landing",
     githubUrl: "#",
     featured: false
+  },
+  {
+    id: 6,
+    title: "Aurelia Motors Showroom",
+    slug: "luxury-showroom",
+    category: "3D Showcase",
+    description: "Bold luxury exotic car showroom featuring 3D tilt hover cards, flip spec reveals, paint configurator, and test-drive booking",
+    problem: "Luxury automotive dealer needed an unforgettable digital showroom that conveys exclusivity, speed, and craftsmanship on every screen",
+    solution: "Engineered a GPU-accelerated 3D interactive showcase with perspective tilt cards, specular cursor glare, 3D flip spec cards, color configurator, and booking flow",
+    image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=800&q=80",
+    tags: ["React", "3D CSS Tilt", "Framer Motion", "Showcase"],
+    features: [
+      "3D perspective tilt vehicle cards with dynamic glare",
+      "Interactive 3D flip specification cards",
+      "Live exterior finish & trim selector",
+      "Category filtering (Hypercars, SUVs, Electric)",
+      "Test-drive booking modal with confirmation",
+      "Mobile-optimized bold dark editorial UI"
+    ],
+    liveUrl: "#",
+    demoUrl: "/demos/luxury-showroom",
+    githubUrl: "#",
+    featured: true
   }
 ];

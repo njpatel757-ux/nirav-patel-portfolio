@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { FaArrowRight, FaGithub, FaExternalLinkAlt, FaCode } from 'react-icons/fa';
 import Container from '../common/Container';
 import SpotlightCard from '../common/SpotlightCard';
+import Tilt3DCard from '../common/Tilt3DCard';
 import { projects } from '../../data/projects';
 
 const FeaturedProjects = () => {
@@ -48,7 +49,8 @@ const FeaturedProjects = () => {
               whileHover={{ y: -7 }}
               className="h-full"
             >
-              <SpotlightCard className="h-full group shadow-xl shadow-black/35">
+              <Tilt3DCard maxTilt={8} glareColor="rgba(212, 175, 55, 0.16)" className="h-full rounded-2xl">
+                <SpotlightCard className="h-full group shadow-xl shadow-black/35">
                 <div className="relative overflow-hidden">
                   <img
                     src={project.image}
@@ -114,7 +116,8 @@ const FeaturedProjects = () => {
                     <FaArrowRight className="text-xs transition-transform duration-200 group-hover/btn:translate-x-1" />
                   </Link>
                 </div>
-              </SpotlightCard>
+                </SpotlightCard>
+              </Tilt3DCard>
             </motion.div>
           ))}
         </div>
