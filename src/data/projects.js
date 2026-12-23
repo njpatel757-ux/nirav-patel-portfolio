@@ -159,5 +159,28 @@ export const projects = [
     demoUrl: "/demos/diamond-atelier",
     githubUrl: "#",
     featured: true
+  },
+  {
+    id: 8,
+    title: "IRONVAULT Fitness Club",
+    slug: "ironvault-gym",
+    category: "Fitness",
+    description: "Bold luxury gym platform with kinetic trainer hover cards, filterable class schedule, BMI/calorie calculator, and membership billing toggle",
+    problem: "High-end fitness studio needed a bold, high-energy web experience to showcase coaches, simplify class bookings, and convert trial passes",
+    solution: "Built a performance-first web app with 3D volt-glare trainer cards, live class filtering, interactive BMI & calorie goal planner, and animated pricing toggle",
+    image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=800&q=80",
+    tags: ["React", "3D Tilt", "Calculator", "Fitness UI"],
+    features: [
+      "Kinetic 3D tilt trainer cards with slide-up booking bar",
+      "Filterable Strength, HIIT, Boxing & Mobility schedule",
+      "Interactive BMI & daily calorie target calculator",
+      "Monthly / Annual membership billing toggle (Save 20%)",
+      "Instant 7-day trial pass activation modal",
+      "Bold electric volt dark editorial design"
+    ],
+    liveUrl: "#",
+    demoUrl: "/demos/ironvault-gym",
+    githubUrl: "#",
+    featured: false
   }
 ];
