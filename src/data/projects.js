@@ -136,5 +136,28 @@ export const projects = [
     demoUrl: "/demos/luxury-showroom",
     githubUrl: "#",
     featured: true
+  },
+  {
+    id: 7,
+    title: "Carat & Crown Diamond Atelier",
+    slug: "diamond-atelier",
+    category: "Luxury Jewelry",
+    description: "Bespoke diamond & fine jewelry showcase with diagonal shimmer hover sweeps, 3D tilt, slide-up curtain overlays, and live 4Cs estimator",
+    problem: "Fine jewelry house needed an ultra-luxurious digital storefront capable of showcasing diamond brilliance and guiding high-ticket bespoke buyers",
+    solution: "Built a 60fps interactive atelier with prismatic light-sweep cards, click-safe slide-up Quick View curtains, interactive 4Cs valuation calculator, and private viewing booking",
+    image: "https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=800&q=80",
+    tags: ["React", "Shimmer FX", "3D Tilt", "4Cs Tool"],
+    features: [
+      "Diagonal prismatic shimmer light-sweep hover cards",
+      "GPU-accelerated 3D tilt with specular glare",
+      "Slide-up Quick View & Private Inquiry curtains",
+      "Real-time interactive 4Cs diamond price estimator",
+      "Filterable luxury jewelry & watch collection",
+      "Private atelier consultation booking modal"
+    ],
+    liveUrl: "#",
+    demoUrl: "/demos/diamond-atelier",
+    githubUrl: "#",
+    featured: true
   }
 ];
