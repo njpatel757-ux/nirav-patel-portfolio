@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import toast, { Toaster } from 'react-hot-toast';
+import toast from 'react-hot-toast';
 import {
   FaUtensils,
   FaChartBar,
@@ -214,7 +214,6 @@ const RestaurantAdminDashboard = () => {
 
   return (
     <div className="min-h-screen bg-[#FAF7F2] text-stone-900 flex font-sans antialiased">
-      <Toaster position="top-right" />
       {sidebarOpen && <div className="fixed inset-0 bg-black/45 z-30 lg:hidden" onClick={() => setSidebarOpen(false)} />}
 
       {/* Espresso Wood Sidebar (Toast POS Hospitality Aesthetic) */}

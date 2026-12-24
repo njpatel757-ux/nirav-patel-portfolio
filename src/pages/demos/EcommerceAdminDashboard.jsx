@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import toast, { Toaster } from 'react-hot-toast';
+import toast from 'react-hot-toast';
 import {
   FaShoppingBag,
   FaChartLine,
@@ -262,7 +262,6 @@ const EcommerceAdminDashboard = () => {
 
   return (
     <div className="min-h-screen bg-[#F6F7F9] text-slate-900 flex font-sans antialiased">
-      <Toaster position="top-right" />
 
       {/* Mobile Sidebar Backdrop */}
       {sidebarOpen && <div className="fixed inset-0 bg-black/40 z-30 lg:hidden" onClick={() => setSidebarOpen(false)} />}

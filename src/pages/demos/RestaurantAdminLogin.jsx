@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaUtensils, FaUser, FaLock, FaEye, FaEyeSlash, FaArrowLeft } from 'react-icons/fa';
 import { useNavigate, Link } from 'react-router-dom';
-import toast, { Toaster } from 'react-hot-toast';
+import toast from 'react-hot-toast';
 
 const RestaurantAdminLogin = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -16,11 +16,10 @@ const RestaurantAdminLogin = () => {
       return;
     }
     if (credentials.username === 'admin' && credentials.password === 'admin123') {
-      toast.success('Login successful! Redirecting...', { icon: '🎉' });
-      setTimeout(() => {
-        sessionStorage.setItem('restaurantAdminAuth', 'true');
-        navigate('/demos/restaurant-admin', { replace: true });
-      }, 1000);
+      sessionStorage.setItem('restaurantAdminAuth', 'true');
+      toast.dismiss();
+      toast.success('Welcome to Spice Garden POS!');
+      navigate('/demos/restaurant-admin', { replace: true });
     } else {
       toast.error('Invalid credentials! Use: admin / admin123', { duration: 4000 });
     }
@@ -28,7 +27,6 @@ const RestaurantAdminLogin = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-orange-600 via-red-600 to-pink-600 flex items-center justify-center p-4">
-      <Toaster position="top-center" />
       <Link to="/" className="fixed top-4 left-4 flex items-center gap-2 px-4 py-2 bg-white/20 backdrop-blur-sm text-white rounded-lg hover:bg-white/30 transition font-semibold z-50">
         <FaArrowLeft /> Back to Portfolio
       </Link>

@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import toast, { Toaster } from 'react-hot-toast';
+import toast from 'react-hot-toast';
 import {
   FaHospital,
   FaCalendarAlt,
@@ -160,7 +160,6 @@ const MedicalAdminDashboard = () => {
 
   return (
     <div className="min-h-screen bg-[#F0F6FC] text-slate-900 flex font-sans antialiased">
-      <Toaster position="top-right" />
       {sidebarOpen && <div className="fixed inset-0 bg-slate-900/40 z-30 lg:hidden" onClick={() => setSidebarOpen(false)} />}
 
       {/* Clean Clinical Sidebar (Epic / One Medical EHR aesthetic) */}
