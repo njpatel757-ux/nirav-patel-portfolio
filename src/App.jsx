@@ -65,7 +65,7 @@ function App() {
   const isDemoPage = location.pathname.startsWith('/demos/');
   const isProjectCaseStudy = location.pathname.startsWith('/projects/') && location.pathname !== '/projects' && !['/projects/luxury-showroom', '/projects/diamond-atelier', '/projects/ironvault-gym', '/projects/aura-estates', '/projects/veloce-ai'].includes(location.pathname);
   const isMedicalCaseStudy = location.pathname === '/projects/medical-clinic';
-  const isDarkDemo = ['/demos/diamond-atelier', '/demos/ironvault-gym', '/demos/aura-estates', '/demos/veloce-ai'].includes(location.pathname) || location.pathname.startsWith('/demos/luxury-showroom');
+  const isDarkDemo = ['/demos/ironvault-gym', '/demos/aura-estates', '/demos/veloce-ai'].includes(location.pathname) || location.pathname.startsWith('/demos/luxury-showroom') || location.pathname.startsWith('/demos/diamond-atelier');
   const isLightPage = (isDemoPage && !isDarkDemo) || isProjectCaseStudy;
 
   return (
@@ -93,7 +93,7 @@ function App() {
                     <Route path="/projects/luxury-showroom" element={<LuxuryShowroom />} />
                     <Route path="/demos/luxury-showroom/*" element={<LuxuryShowroomDemo />} />
                     <Route path="/projects/diamond-atelier" element={<DiamondAtelier />} />
-                    <Route path="/demos/diamond-atelier" element={<DiamondAtelierDemo />} />
+                    <Route path="/demos/diamond-atelier/*" element={<DiamondAtelierDemo />} />
                     <Route path="/projects/ironvault-gym" element={<IronVault />} />
                     <Route path="/demos/ironvault-gym" element={<IronVaultDemo />} />
                     <Route path="/projects/aura-estates" element={<AuraEstates />} />
