@@ -6,7 +6,7 @@ import toast from 'react-hot-toast';
 
 const RestaurantAdminLogin = () => {
   const [showPassword, setShowPassword] = useState(false);
-  const [credentials, setCredentials] = useState({ username: '', password: '' });
+  const [credentials, setCredentials] = useState({ username: 'admin', password: 'admin123' });
   const navigate = useNavigate();
 
   const handleLogin = (e) => {
