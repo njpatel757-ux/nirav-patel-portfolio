@@ -205,5 +205,28 @@ export const projects = [
     demoUrl: "/demos/aura-estates",
     githubUrl: "#",
     featured: true
+  },
+  {
+    id: 10,
+    title: "VELOCE AI Automation Studio",
+    slug: "veloce-ai",
+    category: "AI & SaaS",
+    description: "AI SaaS & automation agency platform with 3D bento hover grid, live workflow simulator, ROI calculator, and billing toggle",
+    problem: "AI automation agency needed a credible, interactive storefront to demonstrate multi-agent workflows and quantify ROI for enterprise buyers",
+    solution: "Built a cyan-violet dark SaaS experience with 3D tilt bento cards, step-by-step workflow simulator, real-time ROI estimator, and discovery call modal",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80",
+    tags: ["React", "Bento Grid", "AI UI", "ROI Tool"],
+    features: [
+      "Asymmetric 3D tilt bento capability grid with glare",
+      "Interactive multi-agent workflow pipeline simulator",
+      "Real-time ROI, hours reclaimed & payback calculator",
+      "Monthly / Annual retainer toggle (Save 20%)",
+      "Discovery audit booking modal with toast feedback",
+      "Compact single-row footer & full SEO schema"
+    ],
+    liveUrl: "#",
+    demoUrl: "/demos/veloce-ai",
+    githubUrl: "#",
+    featured: true
   }
 ];

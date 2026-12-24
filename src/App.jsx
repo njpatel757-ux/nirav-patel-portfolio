@@ -41,6 +41,8 @@ const IronVault = lazy(() => import('./pages/projects/IronVault'));
 const IronVaultDemo = lazy(() => import('./pages/demos/IronVaultDemo'));
 const AuraEstates = lazy(() => import('./pages/projects/AuraEstates'));
 const AuraEstatesDemo = lazy(() => import('./pages/demos/AuraEstatesDemo'));
+const VeloceAI = lazy(() => import('./pages/projects/VeloceAI'));
+const VeloceAIDemo = lazy(() => import('./pages/demos/VeloceAIDemo'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -61,9 +63,9 @@ function ScrollToTop() {
 function App() {
   const location = useLocation();
   const isDemoPage = location.pathname.startsWith('/demos/');
-  const isProjectCaseStudy = location.pathname.startsWith('/projects/') && location.pathname !== '/projects' && !['/projects/luxury-showroom', '/projects/diamond-atelier', '/projects/ironvault-gym', '/projects/aura-estates'].includes(location.pathname);
+  const isProjectCaseStudy = location.pathname.startsWith('/projects/') && location.pathname !== '/projects' && !['/projects/luxury-showroom', '/projects/diamond-atelier', '/projects/ironvault-gym', '/projects/aura-estates', '/projects/veloce-ai'].includes(location.pathname);
   const isMedicalCaseStudy = location.pathname === '/projects/medical-clinic';
-  const isDarkDemo = ['/demos/luxury-showroom', '/demos/diamond-atelier', '/demos/ironvault-gym', '/demos/aura-estates'].includes(location.pathname);
+  const isDarkDemo = ['/demos/luxury-showroom', '/demos/diamond-atelier', '/demos/ironvault-gym', '/demos/aura-estates', '/demos/veloce-ai'].includes(location.pathname);
   const isLightPage = (isDemoPage && !isDarkDemo) || isProjectCaseStudy;
 
   return (
@@ -96,6 +98,8 @@ function App() {
                     <Route path="/demos/ironvault-gym" element={<IronVaultDemo />} />
                     <Route path="/projects/aura-estates" element={<AuraEstates />} />
                     <Route path="/demos/aura-estates" element={<AuraEstatesDemo />} />
+                    <Route path="/projects/veloce-ai" element={<VeloceAI />} />
+                    <Route path="/demos/veloce-ai" element={<VeloceAIDemo />} />
                     <Route path="/demos/restaurant" element={<RestaurantDemo />} />
                     <Route path="/demos/restaurant-admin-login" element={<RestaurantAdminLogin />} />
                     <Route path="/demos/restaurant-admin" element={<RestaurantAdminDashboard />} />
