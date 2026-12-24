@@ -172,8 +172,23 @@
   </url>
   <url>
     <loc>https://delightful-paprenjak-e6f81b.netlify.app/demos/aura-estates</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://delightful-paprenjak-e6f81b.netlify.app/demos/aura-estates/listings</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://delightful-paprenjak-e6f81b.netlify.app/demos/aura-estates/emi</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://delightful-paprenjak-e6f81b.netlify.app/demos/aura-estates/post-property</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://delightful-paprenjak-e6f81b.netlify.app/projects/veloce-ai</loc>
