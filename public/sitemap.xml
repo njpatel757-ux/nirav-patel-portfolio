@@ -197,7 +197,27 @@
   </url>
   <url>
     <loc>https://delightful-paprenjak-e6f81b.netlify.app/demos/veloce-ai</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://delightful-paprenjak-e6f81b.netlify.app/demos/veloce-ai/playground</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://delightful-paprenjak-e6f81b.netlify.app/demos/veloce-ai/solutions</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://delightful-paprenjak-e6f81b.netlify.app/demos/veloce-ai/docs</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://delightful-paprenjak-e6f81b.netlify.app/demos/veloce-ai/pricing</loc>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
 </urlset>
