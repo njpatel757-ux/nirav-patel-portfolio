@@ -82,7 +82,27 @@
   </url>
   <url>
     <loc>https://delightful-paprenjak-e6f81b.netlify.app/demos/luxury-showroom</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://delightful-paprenjak-e6f81b.netlify.app/demos/luxury-showroom/models</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://delightful-paprenjak-e6f81b.netlify.app/demos/luxury-showroom/configurator</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://delightful-paprenjak-e6f81b.netlify.app/demos/luxury-showroom/compare</loc>
+    <lastmod>2026-12-24</lastmod>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://delightful-paprenjak-e6f81b.netlify.app/demos/luxury-showroom/dealers</loc>
+    <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
