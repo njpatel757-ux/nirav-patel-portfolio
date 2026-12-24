@@ -103,9 +103,9 @@ const EcommerceDemo = () => {
             ))}
           </div>
           <div className="flex items-center gap-3">
-            <button onClick={() => window.open('/demos/ecommerce-admin-login', '_blank')} className="px-3 py-2 bg-gray-800 text-white rounded-lg font-bold hover:bg-gray-900 text-xs">
+            <Link to="/demos/ecommerce-admin-login" className="px-3 py-2 bg-gray-800 text-white rounded-lg font-bold hover:bg-gray-900 text-xs transition">
               Admin
-            </button>
+            </Link>
             <button className="p-2 hover:bg-purple-50 dark:hover:bg-gray-800 rounded-full transition">
               <FaSearch className="text-xl" />
             </button>

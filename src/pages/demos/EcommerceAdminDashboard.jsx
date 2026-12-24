@@ -461,9 +461,9 @@ const EcommerceAdminDashboard = () => {
           <div className="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-0">
             <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 text-center sm:text-left">© 2024 StyleHub. All rights reserved.</p>
             <div className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-gray-600 dark:text-gray-400">
-              <a href="#" className="hover:text-purple-600">Privacy Policy</a>
-              <a href="#" className="hover:text-purple-600">Terms of Service</a>
-              <a href="#" className="hover:text-purple-600">Support</a>
+              <button type="button" onClick={() => navigate('/demos/ecommerce')} className="hover:text-purple-600 transition">Storefront</button>
+              <button type="button" onClick={() => toast('StyleHub Privacy & Data Policy (Demo)', { icon: '🔒' })} className="hover:text-purple-600 transition">Privacy Policy</button>
+              <button type="button" onClick={() => toast('Admin support desk: support@stylehub-demo.app', { icon: '💬' })} className="hover:text-purple-600 transition">Support</button>
             </div>
           </div>
         </div>

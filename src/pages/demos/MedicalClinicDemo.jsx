@@ -94,9 +94,9 @@ const MedicalClinicDemo = () => {
             ))}
           </nav>
           <div className="flex items-center gap-2">
-            <button onClick={() => window.open('/demos/medical-admin-login', '_blank')} className="px-3 py-2 bg-gray-800 text-white rounded-lg font-bold hover:bg-gray-900 text-xs">
+            <Link to="/demos/medical-admin-login" className="px-3 py-2 bg-gray-800 text-white rounded-lg font-bold hover:bg-gray-900 text-xs transition">
               Admin
-            </button>
+            </Link>
             <Link to="/" className="px-3 py-2 border-2 border-blue-600 text-blue-600 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-700 text-xs flex items-center gap-1">
               <FaArrowLeft /> Back
             </Link>

@@ -373,9 +373,9 @@ const MedicalAdminDashboard = () => {
           <div className="flex flex-col sm:flex-row justify-between items-center gap-3 sm:gap-0">
             <p className="text-xs sm:text-sm text-gray-600 text-center sm:text-left">© 2024 HealthCare Plus. All rights reserved.</p>
             <div className="flex items-center gap-4 sm:gap-6 text-xs sm:text-sm text-gray-600">
-              <a href="#" className="hover:text-blue-600">Privacy Policy</a>
-              <a href="#" className="hover:text-blue-600">Terms of Service</a>
-              <a href="#" className="hover:text-blue-600">Support</a>
+              <button type="button" onClick={() => navigate('/demos/medical-clinic')} className="hover:text-blue-600 transition">Clinic Portal</button>
+              <button type="button" onClick={() => toast('HealthCare Plus HIPAA Privacy Notice (Demo)', { icon: '🔒' })} className="hover:text-blue-600 transition">Privacy Policy</button>
+              <button type="button" onClick={() => toast('Clinic IT desk: help@healthcareplus-demo.app', { icon: '💬' })} className="hover:text-blue-600 transition">Support</button>
             </div>
           </div>
         </div>

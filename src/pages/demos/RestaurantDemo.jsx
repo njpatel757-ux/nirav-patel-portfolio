@@ -101,9 +101,9 @@ const RestaurantDemo = () => {
             ))}
           </nav>
           <div className="flex items-center gap-2 mt-2 md:mt-0">
-            <button onClick={() => window.open('/demos/restaurant-admin-login', '_blank')} className="px-3 py-1.5 bg-white/20 backdrop-blur rounded-lg font-bold hover:bg-white/30 text-xs">
+            <Link to="/demos/restaurant-admin-login" className="px-3 py-1.5 bg-white/20 backdrop-blur rounded-lg font-bold hover:bg-white/30 text-xs transition">
               Admin
-            </button>
+            </Link>
             <button onClick={() => setShowCart(true)} className="relative px-3 py-1.5 bg-white text-orange-600 rounded-lg font-bold hover:bg-gray-100 text-xs">
               Cart {cartItems.length > 0 && `(${cartItems.length})`}
             </button>
