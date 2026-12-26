@@ -124,6 +124,52 @@ const VeloceHome = () => {
           ))}
         </div>
       </section>
+
+      {/* Metrics & Integrations */}
+      <section className="border-t border-zinc-800/80 bg-[#0E0E11] py-16 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pb-12 border-b border-zinc-800 text-center">
+            {[
+              ['99.95%', 'Trailing API Uptime'],
+              ['< 1.2s', 'Median Trace Latency'],
+              ['14M+', 'Agent Runs / Month'],
+              ['SOC 2 II', 'Certified Isolation'],
+            ].map(([val, lbl]) => (
+              <div key={lbl}>
+                <p className="text-2xl sm:text-3xl font-semibold text-white font-mono">{val}</p>
+                <p className="text-[11px] text-zinc-500 mt-1">{lbl}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="pt-12 text-center">
+            <p className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 mb-5">Works with your existing stack</p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {['Slack', 'HubSpot', 'Stripe', 'Linear', 'PostgreSQL', 'Notion', 'GitHub'].map((tool) => (
+                <span key={tool} className="px-4 py-2 rounded-md border border-zinc-800 bg-[#09090B] text-xs font-mono text-zinc-300">
+                  {tool}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Final CTA */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20 text-center">
+        <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-4">Ship your first traced agent this week.</h2>
+        <p className="text-sm text-zinc-400 max-w-xl mx-auto mb-8">
+          Explore the interactive sandbox or book a technical architecture review with our engineering team.
+        </p>
+        <div className="flex flex-wrap justify-center gap-3">
+          <Link to="/demos/veloce-ai/playground" className="px-6 py-3 rounded-md bg-white text-[#09090B] text-xs font-semibold hover:bg-zinc-200 transition">
+            Open Playground
+          </Link>
+          <Link to="/demos/veloce-ai/pricing#book-audit" className="px-6 py-3 rounded-md border border-zinc-700 text-zinc-200 text-xs font-medium hover:border-zinc-500 transition">
+            Book Architecture Audit
+          </Link>
+        </div>
+      </section>
     </div>
   );
 };

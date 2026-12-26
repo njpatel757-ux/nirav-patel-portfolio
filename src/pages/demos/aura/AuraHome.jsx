@@ -205,6 +205,45 @@ const AuraHome = ({ properties, shortlistIds, onToggleShortlist }) => {
           </Link>
         </div>
       </section>
+
+      {/* Top Developers Strip */}
+      <section className="bg-white border-y border-slate-200 py-14">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Featured RERA Developers</h2>
+          <p className="text-sm text-slate-500 mb-8">Trusted builders with proven on-time possession track records</p>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              ['Skyline Realty', '14 Delivered · Mumbai'],
+              ['Aurum Group', '9 Delivered · Ahmedabad'],
+              ['Vertex Homes', '21 Delivered · Bengaluru'],
+              ['Solstice Estates', '11 Delivered · Pune'],
+            ].map(([name, meta]) => (
+              <Link key={name} to="/demos/aura-estates/listings?intent=New+Projects" className="p-5 rounded-xl border border-slate-200 bg-[#F4F6F9] hover:border-[#0052CC] transition">
+                <p className="text-base font-extrabold text-slate-900">{name}</p>
+                <p className="text-xs text-slate-500 mt-1">{meta}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Buyer Guides & Trust Stats */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+        <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-6">Homebuyer Advice &amp; Tools</h2>
+        <div className="grid md:grid-cols-3 gap-5">
+          {[
+            ['RERA Verification Guide', 'How to verify project registration, carpet area, and completion dates before booking.'],
+            ['Home Loan Checklist', 'Compare floating vs. fixed rates, processing fees, and tax deductions under Sec 80C & 24(b).'],
+            ['Stamp Duty & Registration', 'City-wise indicative registration charges for Mumbai, Bengaluru, Delhi NCR, and Ahmedabad.'],
+          ].map(([title, desc]) => (
+            <div key={title} className="bg-white border border-slate-200 rounded-xl p-6 shadow-xs">
+              <p className="text-[10px] font-bold uppercase tracking-wider text-[#0052CC] mb-2">Buyer Guide</p>
+              <h3 className="text-base font-extrabold text-slate-900 mb-2">{title}</h3>
+              <p className="text-xs text-slate-600 leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 };
