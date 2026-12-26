@@ -297,5 +297,28 @@ export const projects = [
     demoUrl: "/demos/globalpath-overseas",
     githubUrl: "#",
     featured: true
+  },
+  {
+    id: 14,
+    title: "VedaRoots Botanicals",
+    slug: "vedaroots",
+    category: "D2C Skincare",
+    description: "Luxury D2C Ayurveda & wellness skincare storefront with interactive Dosha skin quiz, live bag drawer (VEDA15 coupon), filterable apothecary catalog, and botanical sourcing glossary",
+    problem: "Modern D2C wellness brands need to bridge classical Ayurvedic heritage with frictionless online discovery, personalized rituals, and high-converting cart UX",
+    solution: "Built a serene ivory, botanical sage & sandalwood gold storefront inspired by Forest Essentials & Kama Ayurveda with a 4-step Dosha quiz, 1-click ritual add-to-bag, and persistent cart drawer",
+    image: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=800&q=80",
+    tags: ["React", "D2C Store", "Dosha Quiz", "Cart Drawer"],
+    features: [
+      "Bestsellers D2C Home page with concern discovery & clean beauty pillars",
+      "Filterable & sortable apothecary shop (Serums, Face, Hair, Body)",
+      "Interactive 4-step Ayurvedic Dosha & skin profile quiz",
+      "1-click Add Full Ritual to live localStorage shopping bag",
+      "Slide-out bag drawer with quantity controls & VEDA15 coupon code",
+      "Traceable botanical ingredients glossary with regional sourcing"
+    ],
+    liveUrl: "#",
+    demoUrl: "/demos/vedaroots",
+    githubUrl: "#",
+    featured: true
   }
 ];

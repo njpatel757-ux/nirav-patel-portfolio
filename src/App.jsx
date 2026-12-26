@@ -49,6 +49,8 @@ const KalaAtelier = lazy(() => import('./pages/projects/KalaAtelier'));
 const KalaAtelierDemo = lazy(() => import('./pages/demos/KalaAtelierDemo'));
 const GlobalPath = lazy(() => import('./pages/projects/GlobalPath'));
 const GlobalPathDemo = lazy(() => import('./pages/demos/GlobalPathDemo'));
+const VedaRoots = lazy(() => import('./pages/projects/VedaRoots'));
+const VedaRootsDemo = lazy(() => import('./pages/demos/VedaRootsDemo'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -69,9 +71,9 @@ function ScrollToTop() {
 function App() {
   const location = useLocation();
   const isDemoPage = location.pathname.startsWith('/demos/');
-  const isProjectCaseStudy = location.pathname.startsWith('/projects/') && location.pathname !== '/projects' && !['/projects/luxury-showroom', '/projects/diamond-atelier', '/projects/ironvault-gym', '/projects/aura-estates', '/projects/veloce-ai', '/projects/sunvolt-solar', '/projects/kala-atelier', '/projects/globalpath-overseas'].includes(location.pathname);
+  const isProjectCaseStudy = location.pathname.startsWith('/projects/') && location.pathname !== '/projects' && !['/projects/luxury-showroom', '/projects/diamond-atelier', '/projects/ironvault-gym', '/projects/aura-estates', '/projects/veloce-ai', '/projects/sunvolt-solar', '/projects/kala-atelier', '/projects/globalpath-overseas', '/projects/vedaroots'].includes(location.pathname);
   const isMedicalCaseStudy = location.pathname === '/projects/medical-clinic';
-  const isDarkDemo = location.pathname.startsWith('/demos/luxury-showroom') || location.pathname.startsWith('/demos/diamond-atelier') || location.pathname.startsWith('/demos/ironvault-gym') || location.pathname.startsWith('/demos/aura-estates') || location.pathname.startsWith('/demos/veloce-ai') || location.pathname.startsWith('/demos/sunvolt-solar') || location.pathname.startsWith('/demos/kala-atelier') || location.pathname.startsWith('/demos/globalpath-overseas');
+  const isDarkDemo = location.pathname.startsWith('/demos/luxury-showroom') || location.pathname.startsWith('/demos/diamond-atelier') || location.pathname.startsWith('/demos/ironvault-gym') || location.pathname.startsWith('/demos/aura-estates') || location.pathname.startsWith('/demos/veloce-ai') || location.pathname.startsWith('/demos/sunvolt-solar') || location.pathname.startsWith('/demos/kala-atelier') || location.pathname.startsWith('/demos/globalpath-overseas') || location.pathname.startsWith('/demos/vedaroots');
   const isLightPage = (isDemoPage && !isDarkDemo) || isProjectCaseStudy;
 
   return (
@@ -112,6 +114,8 @@ function App() {
                     <Route path="/demos/kala-atelier/*" element={<KalaAtelierDemo />} />
                     <Route path="/projects/globalpath-overseas" element={<GlobalPath />} />
                     <Route path="/demos/globalpath-overseas/*" element={<GlobalPathDemo />} />
+                    <Route path="/projects/vedaroots" element={<VedaRoots />} />
+                    <Route path="/demos/vedaroots/*" element={<VedaRootsDemo />} />
                     <Route path="/demos/restaurant/*" element={<RestaurantDemo />} />
                     <Route path="/demos/restaurant-admin-login" element={<RestaurantAdminLogin />} />
                     <Route path="/demos/restaurant-admin" element={<RestaurantAdminDashboard />} />
