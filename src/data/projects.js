@@ -228,5 +228,28 @@ export const projects = [
     demoUrl: "/demos/veloce-ai",
     githubUrl: "#",
     featured: true
+  },
+  {
+    id: 11,
+    title: "SunVolt Energy Solar EPC",
+    slug: "sunvolt-solar",
+    category: "Clean Energy",
+    description: "Multi-page solar & renewable energy EPC platform with live PM Surya Ghar subsidy & ROI calculator, turnkey kit comparison, installation portfolio, and free site survey booking",
+    problem: "Booming residential and industrial solar EPC firms need transparent ROI tools and subsidy clarity to turn high-intent rooftop leads into booked engineering surveys",
+    solution: "Engineered a 5-page Sunrun/Tata Power Solar inspired platform with a city-aware subsidy & 40% Accelerated Depreciation calculator, filterable GIDC/villa portfolio, and localStorage-backed survey booking",
+    image: "https://images.unsplash.com/photo-1509391366360-2e959784a276?w=800&q=80",
+    tags: ["React", "ROI Calculator", "Solar EPC", "Multi-Page"],
+    features: [
+      "10-section conversion-focused Home page with instant bill slider",
+      "PM Surya Ghar ₹78,000 subsidy & 25-year ROI calculator",
+      "Filterable Residential, Commercial & Industrial projects gallery",
+      "3 kW–150 kW solar kit comparison matrix & tax benefit breakdown",
+      "Pre-filled Free Rooftop Site Survey booking with reference ID",
+      "Full SEO metadata, forest emerald & solar amber visual system"
+    ],
+    liveUrl: "#",
+    demoUrl: "/demos/sunvolt-solar",
+    githubUrl: "#",
+    featured: true
   }
 ];

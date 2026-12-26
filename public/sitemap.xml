@@ -220,4 +220,34 @@
     <lastmod>2026-12-24</lastmod>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://nirav-patel-portfolio-2026.netlify.app/projects/sunvolt-solar</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://nirav-patel-portfolio-2026.netlify.app/demos/sunvolt-solar</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nirav-patel-portfolio-2026.netlify.app/demos/sunvolt-solar/calculator</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nirav-patel-portfolio-2026.netlify.app/demos/sunvolt-solar/projects</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nirav-patel-portfolio-2026.netlify.app/demos/sunvolt-solar/packages</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://nirav-patel-portfolio-2026.netlify.app/demos/sunvolt-solar/survey</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.6</priority>
+  </url>
 </urlset>
