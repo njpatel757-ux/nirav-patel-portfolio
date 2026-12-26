@@ -5,7 +5,7 @@ export const siteConfig = {
   tagline: 'React & Node.js Expert',
   location: 'Bangalore, India',
   email: 'niravpatel.tops@gmail.com',
-  domain: 'https://delightful-paprenjak-e6f81b.netlify.app',
+  domain: 'https://nirav-patel-portfolio-2026.netlify.app',
   twitterHandle: '@niravpatel',
   social: {
     github: 'https://github.com/njpatel757-ux',
