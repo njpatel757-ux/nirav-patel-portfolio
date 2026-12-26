@@ -241,6 +241,85 @@ const AureliaHome = ({ compareIds, onToggleCompare }) => {
           </Link>
         </div>
       </section>
+
+      {/* Performance Proof Strip */}
+      <section className="bg-[#F4F4F2] border-b border-neutral-200 py-14">
+        <div className="max-w-[1440px] mx-auto px-4 sm:px-8 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+          {[
+            ['1,080 PS', 'Peak Track Output'],
+            ['2.1 s', '0–100 km/h Launch'],
+            ['5 Centres', 'Official India Showrooms'],
+            ['8 Years', 'HV Battery Warranty'],
+          ].map(([val, lbl]) => (
+            <div key={lbl}>
+              <p className="text-3xl sm:text-4xl font-bold text-[#111111] tracking-tight">{val}</p>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-neutral-500 mt-1">{lbl}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Discover Editorial Stories */}
+      <section className="max-w-[1440px] mx-auto px-4 sm:px-8 py-16 sm:py-20">
+        <div className="mb-10">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-[#D5001C] mb-2">Discover</p>
+          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">The World of Aurelia</h2>
+        </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            {
+              tag: 'Motorsport',
+              title: 'Aurelia Track Experience',
+              desc: 'Master apex braking and telemetry coaching at Buddh International Circuit with factory drivers.',
+              img: 'https://images.unsplash.com/photo-1542362567-b07e54358753?w=900&q=80',
+              to: '/demos/luxury-showroom/dealers',
+            },
+            {
+              tag: 'Bespoke',
+              title: 'Exclusive Manufaktur Studio',
+              desc: 'Commission over 110 Paint-to-Sample hues, heritage leathers, and numbered carbon plaques.',
+              img: 'https://images.unsplash.com/photo-1494976388531-d1058494cdd8?w=900&q=80',
+              to: '/demos/luxury-showroom/configurator',
+            },
+            {
+              tag: 'Ownership',
+              title: 'Approved Certified Guarantee',
+              desc: '111-point factory inspection, transparent service history, and 24/7 roadside assistance.',
+              img: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=900&q=80',
+              to: '/demos/luxury-showroom/models',
+            },
+          ].map((s) => (
+            <Link key={s.title} to={s.to} className="group border border-neutral-200 bg-white overflow-hidden flex flex-col">
+              <div className="h-52 overflow-hidden bg-neutral-100">
+                <img src={s.img} alt={s.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              </div>
+              <div className="p-6 flex-1 flex flex-col justify-between">
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#D5001C] mb-1.5">{s.tag}</p>
+                  <h3 className="text-xl font-bold text-[#111111] mb-2">{s.title}</h3>
+                  <p className="text-xs text-neutral-600 leading-relaxed mb-4">{s.desc}</p>
+                </div>
+                <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#111111] group-hover:text-[#D5001C] inline-flex items-center gap-2">
+                  Learn More <FaArrowRight className="text-[10px]" />
+                </span>
+              </div>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* Final Test-Drive CTA */}
+      <section className="bg-[#D5001C] text-white py-14 px-4 sm:px-8">
+        <div className="max-w-[1440px] mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-red-100 mb-1">Private Accompanied Drive</p>
+            <h2 className="text-3xl font-bold tracking-tight">Experience Aurelia on the Open Road</h2>
+          </div>
+          <Link to="/demos/luxury-showroom/dealers" className="self-start md:self-auto px-8 py-4 bg-white text-[#111111] text-xs font-bold uppercase tracking-[0.16em] hover:bg-[#111111] hover:text-white transition-colors">
+            Schedule Your Drive
+          </Link>
+        </div>
+      </section>
     </div>
   );
 };
