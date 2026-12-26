@@ -251,5 +251,28 @@ export const projects = [
     demoUrl: "/demos/sunvolt-solar",
     githubUrl: "#",
     featured: true
+  },
+  {
+    id: 12,
+    title: "Kala Atelier Interiors",
+    slug: "kala-atelier",
+    category: "Architecture",
+    description: "Editorial luxury interior design & architecture studio platform with filterable archive modal, turnkey service tiers, interactive carpet-area budget estimator, and private consultation booking",
+    problem: "High-end architecture and interior design studios need an editorial digital presence that communicates quiet craft while qualifying turnkey budgets before the first meeting",
+    solution: "Built a 5-page AD India-inspired studio platform in warm alabaster, travertine, walnut, and terracotta featuring a project lightbox archive, finish-tier budget estimator, and pre-filled consultation flow",
+    image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&q=80",
+    tags: ["React", "Editorial UI", "Estimator", "Multi-Page"],
+    features: [
+      "10-section editorial Home page with press mentions & material library",
+      "Filterable Residences, Penthouses, Hospitality & Studios archive",
+      "Interactive project detail modal with direct style inquiry handoff",
+      "Turnkey interior budget & timeline estimator with add-on scopes",
+      "Private studio consultation form with localStorage reference IDs",
+      "Warm alabaster, walnut & burnished terracotta visual identity"
+    ],
+    liveUrl: "#",
+    demoUrl: "/demos/kala-atelier",
+    githubUrl: "#",
+    featured: true
   }
 ];

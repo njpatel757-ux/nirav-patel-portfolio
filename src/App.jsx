@@ -45,6 +45,8 @@ const VeloceAI = lazy(() => import('./pages/projects/VeloceAI'));
 const VeloceAIDemo = lazy(() => import('./pages/demos/VeloceAIDemo'));
 const SunVolt = lazy(() => import('./pages/projects/SunVolt'));
 const SunVoltDemo = lazy(() => import('./pages/demos/SunVoltDemo'));
+const KalaAtelier = lazy(() => import('./pages/projects/KalaAtelier'));
+const KalaAtelierDemo = lazy(() => import('./pages/demos/KalaAtelierDemo'));
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -65,9 +67,9 @@ function ScrollToTop() {
 function App() {
   const location = useLocation();
   const isDemoPage = location.pathname.startsWith('/demos/');
-  const isProjectCaseStudy = location.pathname.startsWith('/projects/') && location.pathname !== '/projects' && !['/projects/luxury-showroom', '/projects/diamond-atelier', '/projects/ironvault-gym', '/projects/aura-estates', '/projects/veloce-ai', '/projects/sunvolt-solar'].includes(location.pathname);
+  const isProjectCaseStudy = location.pathname.startsWith('/projects/') && location.pathname !== '/projects' && !['/projects/luxury-showroom', '/projects/diamond-atelier', '/projects/ironvault-gym', '/projects/aura-estates', '/projects/veloce-ai', '/projects/sunvolt-solar', '/projects/kala-atelier'].includes(location.pathname);
   const isMedicalCaseStudy = location.pathname === '/projects/medical-clinic';
-  const isDarkDemo = location.pathname.startsWith('/demos/luxury-showroom') || location.pathname.startsWith('/demos/diamond-atelier') || location.pathname.startsWith('/demos/ironvault-gym') || location.pathname.startsWith('/demos/aura-estates') || location.pathname.startsWith('/demos/veloce-ai') || location.pathname.startsWith('/demos/sunvolt-solar');
+  const isDarkDemo = location.pathname.startsWith('/demos/luxury-showroom') || location.pathname.startsWith('/demos/diamond-atelier') || location.pathname.startsWith('/demos/ironvault-gym') || location.pathname.startsWith('/demos/aura-estates') || location.pathname.startsWith('/demos/veloce-ai') || location.pathname.startsWith('/demos/sunvolt-solar') || location.pathname.startsWith('/demos/kala-atelier');
   const isLightPage = (isDemoPage && !isDarkDemo) || isProjectCaseStudy;
 
   return (
@@ -104,6 +106,8 @@ function App() {
                     <Route path="/demos/veloce-ai/*" element={<VeloceAIDemo />} />
                     <Route path="/projects/sunvolt-solar" element={<SunVolt />} />
                     <Route path="/demos/sunvolt-solar/*" element={<SunVoltDemo />} />
+                    <Route path="/projects/kala-atelier" element={<KalaAtelier />} />
+                    <Route path="/demos/kala-atelier/*" element={<KalaAtelierDemo />} />
                     <Route path="/demos/restaurant/*" element={<RestaurantDemo />} />
                     <Route path="/demos/restaurant-admin-login" element={<RestaurantAdminLogin />} />
                     <Route path="/demos/restaurant-admin" element={<RestaurantAdminDashboard />} />
