@@ -29,7 +29,7 @@ import {
 } from 'react-icons/fa';
 
 const STORAGE_KEYS = {
-  products: 'stylehub_admin_products_v3',
+  products: 'stylehub_admin_products_v4',
   orders: 'stylehub_admin_orders_v3',
   coupons: 'stylehub_admin_coupons_v3',
   settings: 'stylehub_admin_settings_v3',
@@ -41,7 +41,7 @@ const INITIAL_PRODUCTS = [
   {
     id: 'PRD-101', sku: 'SH-DRS-01', name: 'Silk Wrap Evening Dress', collection: 'Signature Silk',
     category: 'Dresses', price: 4299, mrp: 5499, cost: 2150, stock: 24, maxStock: 40, variants: 4, sold: 142, rating: 4.9,
-    image: 'https://images.unsplash.com/photo-1595777457583-95e059d58183?w=200&q=80',
+    image: 'https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=200&q=80',
   },
   {
     id: 'PRD-102', sku: 'SH-JKT-04', name: 'Tailored Wool Blend Blazer', collection: 'Executive Edit',
