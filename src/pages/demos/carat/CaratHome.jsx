@@ -200,6 +200,61 @@ const CaratHome = ({ wishlistIds, onToggleWishlist }) => {
           </div>
         </div>
       </section>
+
+      {/* Bespoke Commission Journey */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+        <div className="text-center mb-12">
+          <p className="text-[11px] uppercase tracking-[0.24em] text-[#0F5C5C] mb-2">Bespoke Atelier</p>
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#1C1917]">From Rough Selection to Heirloom</h2>
+        </div>
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {[
+            ['01', 'Private Consultation', 'Meet a GIA gemologist in our salon or via live HD loupe video.'],
+            ['02', 'Diamond Curation', 'Compare certified natural and lab-grown stones side by side.'],
+            ['03', 'Master Setting', 'Hand-forged in Platinum 950 or 18k gold over 14 artisan days.'],
+            ['04', 'Lifetime Stewardship', 'Annual prong inspection, resizing, and full upgrade credit.'],
+          ].map(([num, title, desc]) => (
+            <div key={num} className="bg-white border border-[#E7E2D8] p-6">
+              <p className="font-serif text-2xl text-[#0F5C5C] mb-2">{num}</p>
+              <h3 className="font-serif text-lg text-[#1C1917] mb-1.5">{title}</h3>
+              <p className="text-xs text-stone-500 leading-relaxed">{desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Client Heirloom Stories */}
+      <section className="bg-white border-y border-[#E7E2D8] py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <h2 className="font-serif text-3xl text-[#1C1917] text-center mb-10">Client Stories</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              { name: 'Ishaan & Diya M.', city: 'Mumbai', text: 'Being able to inspect the exact GIA proportions before our private Kala Ghoda appointment gave us complete confidence.' },
+              { name: 'Meera Patel', city: 'Surat', text: 'The Verona Emerald-Cut ring arrived in museum-grade packaging with laser inscription verification matching the dossier.' },
+              { name: 'Aarav Kapoor', city: 'Delhi NCR', text: 'Their video loupe session was effortless. My partner cried the moment she saw the Crown Solitaire.' },
+            ].map((s) => (
+              <div key={s.name} className="bg-[#FAF9F6] border border-[#E7E2D8] p-6">
+                <p className="text-[#0F5C5C] text-xs mb-3">★★★★★</p>
+                <p className="text-sm text-stone-700 leading-relaxed italic mb-4">“{s.text}”</p>
+                <p className="font-serif text-sm font-semibold text-[#1C1917]">{s.name}</p>
+                <p className="text-[11px] text-stone-500">{s.city}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Private Salon Invitation */}
+      <section className="bg-[#1C1917] text-[#FAF9F6] py-16 px-4 text-center">
+        <div className="max-w-2xl mx-auto">
+          <p className="text-[11px] uppercase tracking-[0.26em] text-[#C5DBD9] mb-3">By Appointment</p>
+          <h2 className="font-serif text-3xl sm:text-4xl mb-4">Experience Carat &amp; Crown in Person</h2>
+          <p className="text-sm text-stone-300 mb-8">Visit our Mumbai, Surat, or Delhi salons — or book a private video consultation worldwide.</p>
+          <Link to="/demos/diamond-atelier/appointments" className="inline-block px-8 py-3.5 bg-white text-[#1C1917] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#0F5C5C] hover:text-white transition">
+            Book Private Viewing
+          </Link>
+        </div>
+      </section>
     </div>
   );
 };
