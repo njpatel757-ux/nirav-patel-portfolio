@@ -100,7 +100,7 @@ function App() {
                     <Route path="/demos/aura-estates/*" element={<AuraEstatesDemo />} />
                     <Route path="/projects/veloce-ai" element={<VeloceAI />} />
                     <Route path="/demos/veloce-ai/*" element={<VeloceAIDemo />} />
-                    <Route path="/demos/restaurant" element={<RestaurantDemo />} />
+                    <Route path="/demos/restaurant/*" element={<RestaurantDemo />} />
                     <Route path="/demos/restaurant-admin-login" element={<RestaurantAdminLogin />} />
                     <Route path="/demos/restaurant-admin" element={<RestaurantAdminDashboard />} />
                     <Route path="/demos/medical-clinic" element={<MedicalClinicDemo />} />
