@@ -147,6 +147,59 @@ const IronVaultHome = ({ bookedIds, onToggleBook }) => {
           ))}
         </div>
       </section>
+
+      {/* Member Results / Transformations */}
+      <section className="bg-[#F2F2EE] text-[#0A0A0A] py-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <p className="text-xs font-black uppercase tracking-[0.22em] text-neutral-500 mb-2">Proven Results</p>
+          <h2 className="text-3xl sm:text-4xl font-black uppercase mb-10">Member Transformations</h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              { name: 'Siddharth M.', metric: '-11 kg in 14 wks', quote: 'Barbell Brutality and weekly coach check-ins took my deadlift from 120 kg to 185 kg.' },
+              { name: 'Nandini K.', metric: 'Sub-62 min HYROX', quote: 'Training under Maya’s Threshold 45 blocks gave me an engine I never knew I had.' },
+              { name: 'Karan B.', metric: '+4.5 kg Lean Mass', quote: 'Cold plunge recovery + structured hypertrophy programming kept me completely injury-free.' },
+            ].map((t) => (
+              <div key={t.name} className="bg-white border border-neutral-300 p-6">
+                <span className="inline-block px-2.5 py-1 bg-[#0A0A0A] text-[#C8FF00] text-[10px] font-black uppercase tracking-wider mb-3">
+                  {t.metric}
+                </span>
+                <p className="text-sm text-neutral-700 leading-relaxed mb-4">“{t.quote}”</p>
+                <p className="text-xs font-black uppercase text-[#0A0A0A]">{t.name}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Recovery & Cryo Split */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 grid lg:grid-cols-12 gap-8 items-center">
+        <div className="lg:col-span-6 overflow-hidden border border-neutral-800 h-80">
+          <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=1100&q=80" alt="IRONVAULT recovery and performance suite" className="w-full h-full object-cover" />
+        </div>
+        <div className="lg:col-span-6 space-y-4">
+          <p className="text-xs font-black uppercase tracking-[0.24em] text-[#C8FF00]">Train Hard. Recover Smarter.</p>
+          <h2 className="text-3xl sm:text-4xl font-black uppercase">Clinical Recovery Lab</h2>
+          <p className="text-sm text-neutral-400 leading-relaxed">
+            Every flagship club pairs 4°C cold plunges, infrared saunas, and cryotherapy chambers with on-site sports physiotherapy so you perform at peak output day after day.
+          </p>
+          <Link to="/demos/ironvault-gym/clubs" className="inline-flex items-center gap-2 px-6 py-3 border border-[#C8FF00] text-[#C8FF00] text-xs font-black uppercase tracking-[0.14em] hover:bg-[#C8FF00] hover:text-[#0A0A0A] transition">
+            Inspect Amenities <FaArrowRight className="text-[10px]" />
+          </Link>
+        </div>
+      </section>
+
+      {/* Final Volt CTA */}
+      <section className="bg-[#C8FF00] text-[#0A0A0A] py-14 px-4 sm:px-6">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <p className="text-xs font-black uppercase tracking-[0.22em] mb-1">Zero Commitment</p>
+            <h2 className="text-3xl sm:text-4xl font-black uppercase">Claim Your Free 3-Day All-Access Pass</h2>
+          </div>
+          <Link to="/demos/ironvault-gym/membership" className="self-start md:self-auto px-8 py-4 bg-[#0A0A0A] text-[#C8FF00] text-xs font-black uppercase tracking-[0.16em] hover:bg-neutral-800 transition">
+            Activate Pass Now
+          </Link>
+        </div>
+      </section>
     </div>
   );
 };
