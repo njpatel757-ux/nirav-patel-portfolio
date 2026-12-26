@@ -103,7 +103,7 @@ function App() {
                     <Route path="/demos/restaurant/*" element={<RestaurantDemo />} />
                     <Route path="/demos/restaurant-admin-login" element={<RestaurantAdminLogin />} />
                     <Route path="/demos/restaurant-admin" element={<RestaurantAdminDashboard />} />
-                    <Route path="/demos/medical-clinic" element={<MedicalClinicDemo />} />
+                    <Route path="/demos/medical-clinic/*" element={<MedicalClinicDemo />} />
                     <Route path="/demos/medical-admin-login" element={<MedicalAdminLogin />} />
                     <Route path="/demos/medical-admin" element={<MedicalAdminDashboard />} />
                     <Route path="/demos/ecommerce/*" element={<EcommerceDemo />} />
