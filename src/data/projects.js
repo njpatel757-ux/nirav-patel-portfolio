@@ -274,5 +274,28 @@ export const projects = [
     demoUrl: "/demos/kala-atelier",
     githubUrl: "#",
     featured: true
+  },
+  {
+    id: 13,
+    title: "GlobalPath Overseas Consultancy",
+    slug: "globalpath-overseas",
+    category: "EdTech",
+    description: "Multi-page study abroad & immigration consultancy platform with 6-country destination comparison, live IELTS/GPA eligibility matcher, coaching batches, and profile assessment booking",
+    problem: "Study abroad and visa consultancies lose high-intent student leads when tuition, IELTS requirements, and post-study work rules are buried in static PDFs",
+    solution: "Built a 5-page IDP/Leverage Edu-inspired portal in academic navy, royal cobalt, and gold with a live admission match calculator, filterable destinations, and localStorage-backed assessment booking",
+    image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80",
+    tags: ["React", "EdTech", "Matcher Tool", "Multi-Page"],
+    features: [
+      "10-section conversion Home page with instant IELTS band preview",
+      "Filterable 6-country hub (Canada, UK, Australia, USA, Germany, Ireland)",
+      "Interactive Study Abroad Eligibility & Scholarship Match Calculator",
+      "IELTS, PTE & GRE coaching batch comparison cards",
+      "Pre-filled Free Profile Assessment booking with GP-XXXXXX IDs",
+      "Academic navy, royal cobalt & amber gold trust-driven design"
+    ],
+    liveUrl: "#",
+    demoUrl: "/demos/globalpath-overseas",
+    githubUrl: "#",
+    featured: true
   }
 ];
